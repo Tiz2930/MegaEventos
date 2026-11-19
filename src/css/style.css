@@ -120,7 +120,7 @@ nav a {
 .banner {
     position: relative;
     min-height: 460px;
-    background-image: url("/src/img/salon2.jpeg");
+    background-image: url("/img/salon2.jpeg");
     background-size: cover;
     background-position: center;
     display: flex;

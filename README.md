@@ -64,7 +64,7 @@ mega-eventos-olavarria/
 
 1. Cloná o descargá este repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/mega-eventos-olavarria.git
+   git clone https://github.com/tu-usuario/MegaEventos.git
    ```
 2. Abrí la carpeta en tu editor de código (por ejemplo, VS Code).
 3. Abrí `src/index.html` en tu navegador o usá un servidor local (como **Live Server**) para previsualizar el sitio.
