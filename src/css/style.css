@@ -120,7 +120,7 @@ nav a {
 .banner {
     position: relative;
     min-height: 460px;
-    background-image: url("/img/salon2.jpeg");
+    background-image: url("/img/salon/salon2.webp");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -159,7 +159,7 @@ nav a {
     color: #19365D;
 }
 
-.texto-superpuesto-banner h2 {
+.texto-superpuesto-banner h1 {
     color: #19365D;
     font-size: 2.35rem;
     line-height: 1.02;
@@ -378,49 +378,261 @@ nav a {
     padding: 10px;
 }
 
-/*Footer*/
+/* Galería */
+.galeria-page {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto 3rem;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.galeria-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    min-width: 0;
+}
+
+.galeria-header h1 {
+    margin: 0 0 0.5rem;
+    color: #19365D;
+}
+
+.galeria-header p {
+    margin: 0 auto;
+    max-width: 60ch;
+}
+
+.galeria-salon {
+    min-width: 0;
+}
+
+.galeria-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.25rem 0 1rem;
+    max-width: 100%;
+}
+
+.filtro-btn {
+    border: 1px solid #19365D;
+    background-color: #FFFFFF;
+    color: #19365D;
+    padding: 0.45rem 0.95rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filtro-btn.is-active,
+.filtro-btn:hover,
+.filtro-btn:focus-visible {
+    background-color: #19365D;
+    color: #FFD447;
+    outline: none;
+}
+
+.galeria-estado {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #475569;
+    margin: 0 0 1rem;
+    min-height: 1.2em;
+}
+
+/* Móvil: 1 columna segura sin desborde */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.galeria-item {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: #F1F5F9;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.03);
+}
+
+.galeria-item figcaption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: 1.5rem 0.9rem 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0));
+    pointer-events: none;
+}
+
+.galeria-acciones {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.btn-ver-mas {
+    border: 2px solid #19365D;
+    background-color: #19365D;
+    color: #FFD447;
+    padding: 0.65rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ver-mas:hover,
+.btn-ver-mas:focus-visible {
+    background-color: #FFD447;
+    color: #19365D;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.galeria-cta {
+    text-align: center;
+    margin-top: 2.25rem;
+    min-width: 0;
+}
+
+/* Footer */
 footer {
     position: relative;
     background-color: #19365D;
     color: #FFFFFF;
-    padding-bottom: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 4.5rem;
 }
 
-.footer-box-desc,
-.footer-titulo {
+.footer-content {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2rem;
     text-align: center;
-    padding: 1rem;
-
 }
 
-.footer-box-desc a {
+.footer-titulo {
+    padding: 0.75rem 0 1.5rem;
+}
+
+.footer-lead {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-weight: 300;
+    margin: 0.4rem 0 0;
+}
+
+.footer-lead span {
+    color: #FFD447;
+    font-weight: 500;
+}
+
+/* Fila principal en escritorio */
+.footer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0 2rem;
+}
+
+.footer-col-title {
+    font-weight: 600;
+    color: #FFD447;
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+}
+
+.footer-text {
+    margin: 0.25rem 0;
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.footer-links a,
+.footer-link {
+    color: #FFFFFF;
     text-decoration: none;
-    color: black;
-    padding: 10px;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover,
+.footer-link:hover {
+    color: #FFD447;
+    text-decoration: underline;
+}
+
+.footer-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #111827;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
     border-radius: 50px;
     background-color: #FFD447;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.footer-box-desc p {
-    padding-top: 2rem;
-    color: #7c7c7c;
+.footer-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
 }
 
-
-.footer-titulo h2 {
-    font-weight: 300;
+.footer-copy {
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #CBD5E1;
+    font-size: 0.875rem;
 }
 
-.footer-titulo h2 span {
-    color: #FFD447;
-}
-
+/* Waves */
 .footer-wave {
     position: absolute;
     top: -70px;
     left: 0;
     width: 100%;
     height: 100px;
+    pointer-events: none;
 }
 
 .footer-wave svg {
@@ -435,12 +647,48 @@ footer {
     left: 0;
     width: 100%;
     height: 50px;
+    pointer-events: none;
 }
 
 .footer-bottom-waves svg {
     display: block;
     width: 100%;
     height: 100%;
+}
+
+.footer-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link:hover {
+    background-color: #FFD447;
+    color: #111827;
+    transform: translateY(-2px);
 }
 
 /*Icono WhatsApp*/
@@ -496,6 +744,11 @@ footer {
         display: none;
     }
 
+    #main-nav {
+        padding-right: 2rem;
+    }
+
+
     #main-nav,
     #main-nav.nav-open {
         display: flex;
@@ -526,6 +779,7 @@ footer {
 
     .logo-titulo img {
         height: 50px;
+        padding-left: 1rem;
     }
 
     /*Promos*/
@@ -550,10 +804,10 @@ footer {
         justify-self: end;
     }
 
-    .salon-info a{
+    .salon-info a {
         display: flex;
     }
-    
+
 
     .salon-info p {
         text-align: left;
@@ -579,5 +833,70 @@ footer {
         height: 152px;
     }
 
+    /*Galeria*/
+    .galeria-page {
+        padding: 3rem 2rem;
+    }
+
+    .galeria-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .filtro-btn {
+        padding: 0.55rem 1.3rem;
+    }
+
+
     /*Footer*/
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1.6fr auto;
+        align-items: center;
+        gap: 2rem;
+        text-align: left;
+        padding: 1.25rem 0 2rem;
+    }
+
+    .footer-links {
+        justify-content: flex-start;
+        gap: 0.5rem 1.15rem;
+    }
+
+    .footer-cta {
+        justify-self: end;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .galeria-page {
+        padding: 3rem 2rem;
+    }
+
+    .galeria-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .filtro-btn {
+        padding: 0.55rem 1.3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .galeria-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
 }

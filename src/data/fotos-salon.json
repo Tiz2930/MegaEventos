@@ -1,0 +1,308 @@
+[
+    {
+        "id": 1,
+        "src": "img/salon/salon1.webp",
+        "alt": "Vista general del salón principal armado",
+        "caption": "Vista general del salón",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 2,
+        "src": "img/salon/salon2.webp",
+        "alt": "Entrada al salon",
+        "caption": "Entrada al salon",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 3,
+        "src": "img/salon/salon3.webp",
+        "alt": "Iluminación cálida y mesas dispuestas para evento",
+        "caption": "Iluminación y mesas",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 4,
+        "src": "img/salon/salon4.webp",
+        "alt": "Juegos para niños armados",
+        "caption": "Juegos para niños armados",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 4,
+        "src": "img/salon/salon4.webp",
+        "alt": "Juegos para niños armados",
+        "caption": "Juegos para niños armados",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 5,
+        "src": "img/salon/salon5.webp",
+        "alt": "Casita para niños aramda",
+        "caption": "Casita para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 6,
+        "src": "img/salon/salon6.webp",
+        "alt": "Amaca para niños armados",
+        "caption": "Amaca para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 7,
+        "src": "img/salon/salon7.webp",
+        "alt": "Escalador para niños armados",
+        "caption": "Esacalador para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 8,
+        "src": "img/salon/salon8.webp",
+        "alt": "Escalador para niños en estructura armados",
+        "caption": "Escalador para niños en estructura",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 9,
+        "src": "img/salon/salon9.webp",
+        "alt": "Puente para niños armados",
+        "caption": "Puente para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 10,
+        "src": "img/salon/salon10.webp",
+        "alt": "Sector de mesas",
+        "caption": "Mesas",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 11,
+        "src": "img/salon/salon11.webp",
+        "alt": "Vista general del salón principal armado",
+        "caption": "Vista general del salón",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 12,
+        "src": "img/salon/salon12.webp",
+        "alt": "Vista general de juegos principales armado",
+        "caption": "Vista general de juegos principales",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 13,
+        "src": "img/salon/salon13.webp",
+        "alt": "Vista general de mesas armadas",
+        "caption": "Vista general de mesas",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 14,
+        "src": "img/salon/salon14.webp",
+        "alt": "Mural para festejo",
+        "caption": "Mural",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 16,
+        "src": "img/salon/salon16.webp",
+        "alt": "Vista general sillas armadas",
+        "caption": "Vista general de sillas",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 17,
+        "src": "img/salon/salon17.webp",
+        "alt": "Vista de inflable principal armado",
+        "caption": "Vista de inflable principal",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 18,
+        "src": "img/salon/salon18.webp",
+        "alt": "Vista de entrada del salon",
+        "caption": "Entrada del salon",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 19,
+        "src": "img/salon/salon19.webp",
+        "alt": "Vista de inflable y plaza armada",
+        "caption": "Vista de inflable y plaza",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 20,
+        "src": "img/salon/salon20.webp",
+        "alt": "Zapatero para niños",
+        "caption": "Zapatero",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 21,
+        "src": "img/salon/salon21.webp",
+        "alt": "Escalador para niños",
+        "caption": "Escalador",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 23,
+        "src": "img/salon/salon23.webp",
+        "alt": "Cancha de futbol para niños",
+        "caption": "Cancha de futbol",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 24,
+        "src": "img/salon/salon24.webp",
+        "alt": "Plaza para niños armada",
+        "caption": "Plaza para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 25,
+        "src": "img/salon/salon25.webp",
+        "alt": "Estructura de madera para niños armada",
+        "caption": "Estrcutura de madera para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 26,
+        "src": "img/salon/salon26.webp",
+        "alt": "Vista general de juegos principales armado",
+        "caption": "Vista general de juegos principales",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 27,
+        "src": "img/salon/salon27.webp",
+        "alt": "Vista general de juegos y cancha de futbol",
+        "caption": "Juegos y cancha de futbol",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 28,
+        "src": "img/salon/salon28.webp",
+        "alt": "Mesas armada para niños",
+        "caption": "Mesas para niños",
+        "categoria": "salon",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 29,
+        "src": "img/eventos/evento1.webp",
+        "alt": "Niños pintando",
+        "caption": "Niños pintando",
+        "categoria": "evento",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 30,
+        "src": "img/eventos/evento2.webp",
+        "alt": "Niña pintando",
+        "caption": "Niña pintando",
+        "categoria": "evento",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 31,
+        "src": "img/eventos/evento3.webp",
+        "alt": "Niños pintando",
+        "caption": "Niños pintando",
+        "categoria": "evento",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 32,
+        "src": "img/decoracion/deco1.webp",
+        "alt": "Decoracion los tres cerditos",
+        "caption": "Los tres cerditos",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 33,
+        "src": "img/decoracion/deco2.webp",
+        "alt": "Decoracion Masha y el oso",
+        "caption": "Masha y el oso",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 34,
+        "src": "img/decoracion/deco3.webp",
+        "alt": "Decoracion mariposasa",
+        "caption": "Mariposas",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 35,
+        "src": "img/decoracion/deco4.webp",
+        "alt": "Decoracion PAW Patrol",
+        "caption": "PAW Patrol",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    }
+]

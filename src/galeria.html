@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Salón de fiestas infantiles en Olavarría. Armá tu cumple, descubrí promos, decoraciones temáticas y un espacio seguro para chicos y grandes.">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Mega Eventos Olavarría | Salón de Fiestas Infantiles</title>
+</head>
+
+<body>
+    <header>
+        <div class="nav-div">
+            <div class="logo-titulo">
+                <a href="index.html"><img src="/img/logo.webp" alt="Logo Mega Eventos Olavarría"></a>
+                <button class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
+                    aria-controls="main-nav">
+                    &#9776; <!-- Icono de hamburguesa -->
+                </button>
+            </div>
+            <div id="main-nav">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="armaTuCumple.html">Armá tu cumple</a></li>
+                        <li><a href="promos.html">Promos</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <a class="boton-rsv" href="contacto.html">Reserva ahora</a>
+        </div>
+
+        <!-- WAVE DEL HEADER -->
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path fill="#ffffff"
+                    d="M0,0 L1440,0 L1440,35 C1320,75 1160,85 960,55 C760,25 560,75 360,60 C180,45 80,25 0,45 Z">
+                </path>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <section class="banner">
+            <div class="texto-superpuesto-banner">
+                <span>Salón de fiestas infantiles</span>
+                <h1>
+                    Mega Eventos
+                    <span class="ciudad">Olavarría</span>
+                </h1>
+                <p>El lugar perfecto para que los más chicos disfruten un día inolvidable.</p>
+                <a href="armaTuCumple.html">Armá tu cumple ahora</a>
+            </div>
+
+            <!-- WAVE -->
+            <div class="wave">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none"
+                    aria-hidden="true">
+                    <path fill="#ffffff" fill-opacity="1"
+                        d="M0,96L40,96C80,96,160,96,240,112C320,128,400,160,480,170.7C560,181,640,171,720,149.3C800,128,880,96,960,112C1040,128,1120,192,1200,208C1280,224,1360,192,1400,176L1440,160L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
+                    </path>
+                </svg>
+            </div>
+        </section>
+
+        <section class="galeria-page" aria-labelledby="titulo-galeria">
+            <header class="galeria-header">
+                <h1 id="titulo-galeria">Galería del salón en Olavarría</h1>
+                <p>Conocé los juegos, decoraciones temáticas y espacios de Mega Eventos para cumpleaños infantiles.</p>
+            </header>
+
+            <section class="galeria-salon" aria-label="Fotos de Mega Eventos">
+                <div class="galeria-filtros" role="group" aria-label="Filtrar fotos por categoría">
+                    <button type="button" class="filtro-btn is-active" data-categoria="todas"
+                        aria-pressed="true">Todas</button>
+                    <button type="button" class="filtro-btn" data-categoria="salon" aria-pressed="false">Salón</button>
+                    <button type="button" class="filtro-btn" data-categoria="evento"
+                        aria-pressed="false">Eventos</button>
+                    <button type="button" class="filtro-btn" data-categoria="decoracion"
+                        aria-pressed="false">Decoración</button>
+                </div>
+
+                <p id="galeria-estado" class="galeria-estado" aria-live="polite"></p>
+
+                <div id="galeria-grid" class="galeria-grid" aria-live="polite"></div>
+
+                <div class="galeria-acciones">
+                    <button type="button" id="btn-ver-mas" class="btn-ver-mas" hidden>Ver más fotos</button>
+                </div>
+            </section>
+
+            <aside class="galeria-cta" aria-label="Consultar por cumpleaños">
+                <p>¿Querés armar un festejo así?</p>
+                <a href="armaTuCumple.html" class="footer-btn">Armá tu cumple ahora</a>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <!-- WAVE FOOTER -->
+        <div class="footer-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none"
+                aria-hidden="true">
+                <path fill="#19365D"
+                    d="M0,96L40,96C80,96,160,96,240,112C320,128,400,160,480,170.7C560,181,640,171,720,149.3C800,128,880,96,960,112C1040,128,1120,192,1200,208C1280,224,1360,192,1400,176L1440,160L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
+                </path>
+            </svg>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-titulo">
+                <img src="/img/corona.webp" alt="" class="esclamacion">
+                <p class="footer-lead">Tu fiesta, <span>en el mejor lugar</span></p>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <p class="footer-col-title">Mega Eventos Olavarría</p>
+                    <p class="footer-text">Salón de fiestas infantiles en Olavarría, Buenos Aires.</p>
+                    <p class="footer-text">
+                        WhatsApp: <a href="tel:+5492284612081" class="footer-link">2284 612081</a>
+                    </p>
+                </div>
+
+                <div class="footer-col footer-cta">
+                    <p class="footer-col-title">Seguinos y reservá</p>
+                    <div class="footer-social" aria-label="Redes sociales de Mega Eventos Olavarría">
+                        <a href="https://www.instagram.com/megaeventos.olav/?hl=en" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram de Mega Eventos Olavarría"
+                            class="social-link">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="TikTok de Mega Eventos Olavarría" class="social-link">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.facebook.com/megaeventoolavarria/?locale=es_LA" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook de Mega Eventos Olavarría"
+                            class="social-link">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+                            </svg>
+                        </a>
+                    </div>
+                    <a href="contacto.html" class="footer-btn">Reservá tu fecha</a>
+                </div>
+            </div>
+
+            <p class="footer-copy">&copy; 2026 Mega Eventos Olavarría. Todos los derechos reservados.</p>
+        </div>
+
+        <div class="footer-bottom-waves">
+            <svg viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <!-- Violeta -->
+                <path fill="#A438B8" d="M0 45
+             C180 45 210 150 390 150
+             C510 150 540 180 720 180
+             L0 180 Z" />
+
+                <!-- Amarillo -->
+                <path fill="#FFD447" d="M320 180
+             C400 180 440 35 570 35
+             C700 35 740 180 850 180
+             Z" />
+
+                <!-- Celeste -->
+                <path fill="#39A9E8" d="M650 180
+             C760 180 850 35 1000 35
+             C1160 35 1200 150 1350 150
+             L1440 180 Z" />
+
+                <!-- Violeta derecho -->
+                <path fill="#A438B8" d="M1180 180
+             C1290 180 1320 45 1440 20
+             L1440 180 Z" />
+            </svg>
+        </div>
+    </footer>
+
+    <div>
+        <a href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
+            target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" class="wsp-float">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+                <path
+                    d="M16 2.5C8.55 2.5 2.5 8.55 2.5 16c0 2.38.62 4.7 1.8 6.75L2.4 29.6l7.06-1.85A13.42 13.42 0 0 0 16 29.5C23.45 29.5 29.5 23.45 29.5 16S23.45 2.5 16 2.5zm7.86 19.16c-.33.93-1.92 1.78-2.67 1.89-.68.1-1.54.14-2.49-.16-.57-.18-1.31-.43-2.25-.84-3.96-1.71-6.55-5.7-6.75-5.97-.2-.27-1.61-2.14-1.61-4.08 0-1.94 1.02-2.9 1.38-3.29.36-.39.79-.49 1.05-.49.26 0 .53 0 .76.01.24.01.57-.09.89.68.33.79 1.12 2.73 1.22 2.93.1.2.17.43.03.69-.13.27-.2.43-.4.66-.2.23-.42.51-.6.69-.2.2-.41.42-.18.82.23.4 1.04 1.71 2.23 2.77 1.53 1.36 2.82 1.78 3.22 1.98.4.2.63.17.87-.1.23-.27 1-1.16 1.27-1.56.27-.4.53-.33.9-.2.36.13 2.32 1.09 2.72 1.29.4.2.66.3.76.46.1.17.1.98-.23 1.91z" />
+            </svg>
+        </a>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
