@@ -7,7 +7,7 @@
     <meta name="description"
         content="Salón de fiestas infantiles en Olavarría. Armá tu cumple, descubrí promos, decoraciones temáticas y un espacio seguro para chicos y grandes.">
     <link rel="stylesheet" href="/css/style.css">
-    <title>Mega Eventos Olavarría | Salón de Fiestas Infantiles</title>
+    <title>Galeria - Mega Eventos Olavarría</title>
 </head>
 
 <body>
@@ -46,15 +46,15 @@
     </header>
 
     <main>
-        <section class="banner">
+        <section class="banner banner-galeria" aria-label="Galería de fotos Mega Eventos Olavarría">
             <div class="texto-superpuesto-banner">
-                <span>Salón de fiestas infantiles</span>
-                <h1>
+                <span>Conocé nuestras instalaciones</span>
+                <h1 class="titulo-banner">
                     Mega Eventos
-                    <span class="ciudad">Olavarría</span>
+                    <span class="ciudad">Galeria</span>
                 </h1>
-                <p>El lugar perfecto para que los más chicos disfruten un día inolvidable.</p>
-                <a href="armaTuCumple.html">Armá tu cumple ahora</a>
+                <p>Recorré los espacios, juegos y ambientaciones de nuestros últimos festejos.</p>
+                <a href="#galeria-fotos">Ver fotos del salón</a>
             </div>
 
             <!-- WAVE -->
@@ -68,7 +68,7 @@
             </div>
         </section>
 
-        <section class="galeria-page" aria-labelledby="titulo-galeria">
+        <section id="galeria-fotos" class="galeria-page" aria-labelledby="titulo-galeria">
             <header class="galeria-header">
                 <h1 id="titulo-galeria">Galería del salón en Olavarría</h1>
                 <p>Conocé los juegos, decoraciones temáticas y espacios de Mega Eventos para cumpleaños infantiles.</p>
@@ -83,6 +83,8 @@
                         aria-pressed="false">Eventos</button>
                     <button type="button" class="filtro-btn" data-categoria="decoracion"
                         aria-pressed="false">Decoración</button>
+                    <button type="button" class="filtro-btn" data-categoria="extras"
+                        aria-pressed="false">Extras</button>
                 </div>
 
                 <p id="galeria-estado" class="galeria-estado" aria-live="polite"></p>

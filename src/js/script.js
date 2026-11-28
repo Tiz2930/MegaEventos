@@ -157,3 +157,84 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initGaleria();
 });
+
+//Envio de formulario
+(function () {
+  const form = document.getElementById("form-contacto");
+  const btnEnviar = form ? form.querySelector(".btn-enviar-contacto") : null;
+
+  if (!form || !btnEnviar) return;
+
+  if (typeof emailjs === "undefined") {
+    console.error("EmailJS SDK no se cargó.");
+    return;
+  }
+
+  emailjs.init({
+    publicKey: "RfCgSAYbgH2Wrd32c",
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // 1. Verifica campos obligatorios
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // 2. Evita envíos con solo espacios en blanco
+    const campos = form.querySelectorAll("input[required], textarea[required]");
+    for (const campo of campos) {
+      if (campo.value.trim() === "") {
+        campo.focus();
+        Swal.fire({
+          title: "Faltan completar datos",
+          text: "Por favor, completá todos los campos obligatorios antes de enviar.",
+          icon: "warning",
+          confirmButtonText: "Entendido",
+          confirmButtonColor: "#19365D",
+        });
+        return;
+      }
+    }
+
+    const nombreCliente = document.getElementById("nombre").value.trim();
+    const primerNombre = nombreCliente.split(" ")[0];
+
+    const campoTime = document.getElementById("campo-time");
+    if (campoTime) {
+      campoTime.value = new Date().toLocaleString("es-AR");
+    }
+
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando...";
+
+    emailjs.sendForm("default_service", "template_3i7a0me", this)
+      .then(() => {
+        Swal.fire({
+          title: `¡Gracias, ${primerNombre}!`,
+          text: "Tu consulta fue enviada con éxito. Nos comunicaremos con vos a la brevedad.",
+          icon: "success",
+          draggable: true,
+          confirmButtonText: "Aceptar",
+          confirmButtonColor: "#19365D",
+        });
+        form.reset();
+      })
+      .catch((err) => {
+        console.error("Error EmailJS:", err);
+        Swal.fire({
+          title: "No se pudo enviar",
+          text: "Hubo un problema al enviar la consulta. Intentá nuevamente o escribinos por WhatsApp.",
+          icon: "error",
+          confirmButtonText: "Cerrar",
+          confirmButtonColor: "#19365D",
+        });
+      })
+      .finally(() => {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar consulta";
+      });
+  });
+})();
