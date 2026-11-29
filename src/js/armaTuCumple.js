@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const TELEFONO_WHATSAPP = "5492284612081";
     const DESCUENTO_WEB = 0.05;
     const PRESUPUESTO_MINIMO = 150000;
-    const PRESUPUESTO_MAXIMO = 450000;
-    const PRESUPUESTO_INICIAL = 261000;
+    const PRESUPUESTO_MAXIMO = 500000;
+    const PRESUPUESTO_INICIAL = 260000;
 
     const CATALOGO = {
         promos: [
@@ -36,8 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 nombre: "Promo 4",
                 precio: 270000,
                 detalle: "Todo lo de Promo 1, 2 y 3 + cascada de chocolate y decoración temática a elección",
-                incluyeIds: ["deco-tematica", "extra-cascada"],
-                aclaracionExtra: "Ya incluye Cascada de chocolate y Decoración temática sin cargo adicional."
+                incluyeIds: ["promo-1", "promo-2", "promo-3", "deco-tematica", "extra-cascada"],
+                aclaracionExtra: "Ya incluye Promo 1, Promo 2, Promo 3, Cascada de chocolate y Decoración temática sin cargo adicional."
             },
             {
                 id: "promo-slime",
@@ -168,6 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
         CATALOGO.promos.forEach((promo) => {
             if (estado.seleccionados.has(promo.id) && Array.isArray(promo.incluyeIds)) {
                 promo.incluyeIds.forEach((idIncluido) => {
+                    if (idIncluido === promo.id) return;
                     if (!mapaIncluidos.has(idIncluido)) {
                         const itemRef = todosLosItems.find((i) => i.id === idIncluido);
                         if (itemRef) {
@@ -184,20 +185,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return mapaIncluidos;
     }
 
-    function renderGrupo(itemsConPrecio, contenedor, mapaIncluidos) {
+    function tienePromoSeleccionada() {
+        return Array.from(PROMO_IDS).some((idPromo) => estado.seleccionados.has(idPromo));
+    }
+
+    function renderGrupo(itemsConPrecio, contenedor, mapaIncluidos, hayPromoElegida) {
         contenedor.innerHTML = "";
 
         itemsConPrecio.forEach((item) => {
+            const esPromo = PROMO_IDS.has(item.id);
             const infoIncluido = mapaIncluidos.get(item.id);
             const yaVieneIncluido = Boolean(infoIncluido);
             const seleccionado = !yaVieneIncluido && estado.seleccionados.has(item.id);
-            const recomendado = item.precioFinal <= estado.presupuesto;
+            const recomendado =
+                !yaVieneIncluido &&
+                item.precioFinal <= estado.presupuesto &&
+                (!esPromo || !hayPromoElegida);
 
             const card = document.createElement("div");
             card.className = [
                 "card-opcion",
                 seleccionado ? "card-opcion--activa" : "",
-                recomendado && !yaVieneIncluido ? "card-opcion--recomendada" : "",
+                recomendado ? "card-opcion--recomendada" : "",
                 yaVieneIncluido ? "card-opcion--incluida" : ""
             ]
                 .filter(Boolean)
@@ -223,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="card-opcion__info">
           <div class="card-opcion__top">
             <h3>${item.nombre}</h3>
-            ${recomendado && !yaVieneIncluido ? '<span class="badge-recom">Recomendado</span>' : ""}
+            ${recomendado ? '<span class="badge-recom">Recomendado</span>' : ""}
             ${yaVieneIncluido ? '<span class="badge-incluido">Incluido</span>' : ""}
           </div>
           <p>${item.detalle}</p>
@@ -303,14 +312,15 @@ document.addEventListener("DOMContentLoaded", () => {
     function actualizarUI() {
         const todosLosItems = obtenerTodosLosItems();
         const mapaIncluidos = obtenerIncluidosPorPromos(todosLosItems);
+        const hayPromoElegida = tienePromoSeleccionada();
 
         const promosConPrecio = todosLosItems.filter((i) => i.categoria === "Promo");
         const decoConPrecio = todosLosItems.filter((i) => i.categoria === "Decoración");
         const extrasConPrecio = todosLosItems.filter((i) => i.categoria === "Extra");
 
-        renderGrupo(promosConPrecio, elListaPromos, mapaIncluidos);
-        renderGrupo(decoConPrecio, elListaDecoracion, mapaIncluidos);
-        renderGrupo(extrasConPrecio, elListaExtras, mapaIncluidos);
+        renderGrupo(promosConPrecio, elListaPromos, mapaIncluidos, hayPromoElegida);
+        renderGrupo(decoConPrecio, elListaDecoracion, mapaIncluidos, hayPromoElegida);
+        renderGrupo(extrasConPrecio, elListaExtras, mapaIncluidos, hayPromoElegida);
         actualizarResumen(todosLosItems, mapaIncluidos);
     }
 
