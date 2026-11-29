@@ -40,6 +40,30 @@ const opiniones = [
         img: "img/opiniones-icon/default.webp",
         estrellas: 5,
         comentario: "Excelente lugar para los nenes lo pasamos genial."
+    },
+    {
+        autor: "Ruben Dario Bax",
+        img: "img/opiniones-icon/RubenDarioBax.webp",
+        estrellas: 5,
+        comentario: "Excelente atención, hermoso lugar para toda la familia."
+    },
+    {
+        autor: "Gabriela Gil",
+        img: "img/opiniones-icon/GabrielaGil.webp",
+        estrellas: 5,
+        comentario: "Muy lindo todo. Excelente atención."
+    },
+    {
+        autor: "Mabel Liliana Machado",
+        img: "img/opiniones-icon/MabelLilianaMachado.webp",
+        estrellas: 5,
+        comentario: "Muy bien atendidos, hermoso los peloteros para los niños."
+    },
+        {
+        autor: "Tiziano Schwindt",
+        img: "img/opiniones-icon/TizianoSchwindt.webp",
+        estrellas: 5,
+        comentario: "Excelente lugar, su pagina web es hermosa."
     }
 ];
 

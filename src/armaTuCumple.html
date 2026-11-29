@@ -1,29 +1,56 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armá tu Cumple a Medida | Mega Eventos Olavarría</title>
     <meta name="description"
-        content="Armá tu cumpleaños en Mega Eventos Olavarría. Elegí tu promo, decoración temática y extras, calculá el total y enviá tu consulta por WhatsApp.">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Armá tu cumple - Mega Eventos Olavarría</title>
+        content="Armá tu cumpleaños infantil a medida en Mega Eventos Olavarría. Elegí promo base, decoración temática y extras, calculá el presupuesto y enviá tu consulta por WhatsApp.">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="AR-B">
+    <meta name="geo.placename" content="Olavarría">
+    <meta name="theme-color" content="#19365D">
+
+    <link rel="canonical" href="https://megaeventosolavarria.com.ar/armaTuCumple.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Mega Eventos Olavarría">
+    <meta property="og:title" content="Armá tu Cumple a Medida | Mega Eventos Olavarría">
+    <meta property="og:description"
+        content="Configurá tu fiesta infantil según tu presupuesto en Olavarría: promos, decoración temática y extras con cálculo en vivo.">
+    <meta property="og:url" content="https://megaeventosolavarria.com.ar/armaTuCumple.html">
+    <meta property="og:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Armá tu Cumple a Medida | Mega Eventos Olavarría">
+    <meta name="twitter:description"
+        content="Elegí promo, decoración y extras y enviá tu presupuesto por WhatsApp en Mega Eventos Olavarría.">
+    <meta name="twitter:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <link rel="preload" as="image" href="img/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 </head>
 
 <body>
     <header>
         <div class="nav-div">
             <div class="logo-titulo">
-                <a href="index.html"><img src="/img/logo.webp" alt="Logo Mega Eventos Olavarría"></a>
-                <button class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
+                <a href="/">
+                    <img src="img/logo.webp" alt="Logo Mega Eventos Olavarría - Salón de fiestas infantiles" width="150"
+                        height="60">
+                </a>
+                <button type="button" class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
                     aria-controls="main-nav">
                     &#9776;
                 </button>
             </div>
             <div id="main-nav">
-                <nav>
+                <nav aria-label="Navegación principal">
                     <ul>
-                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="/">Inicio</a></li>
                         <li><a href="armaTuCumple.html" aria-current="page">Armá tu cumple</a></li>
                         <li><a href="promos.html">Promos</a></li>
                         <li><a href="galeria.html">Galería</a></li>
@@ -47,13 +74,13 @@
     <main>
         <section class="banner banner-armar" aria-label="Armá tu cumple en Mega Eventos Olavarría">
             <div class="texto-superpuesto-banner">
-                <span>Configurador de fiestas infantiles</span>
                 <h1 class="titulo-banner">
+                    <span class="subtitulo-banner">Configurador de fiestas infantiles</span>
                     Armá tu cumple
                     <span class="ciudad">Mega Eventos</span>
                 </h1>
                 <p>Elegí tu promo base, decoración temática y extras, y enviá todo listo por WhatsApp.</p>
-                <a href="#configurador-cumple">Empezar a armar</a>
+                <a href="#armar-cumple">Empezar a armar tu cumpleaños</a>
             </div>
 
             <div class="wave">
@@ -66,107 +93,73 @@
             </div>
         </section>
 
-        <section id="configurador-cumple" class="armar-page" aria-labelledby="titulo-armar">
-            <header class="armar-header">
-                <h2 id="titulo-armar">Diseñá el festejo a tu medida</h2>
-                <p>Seleccioná una promo, indicá la temática si querés decoración y sumá los extras que prefieras.</p>
-                <p class="aviso-sena">Todas las promos se reservan con una seña de <strong>$30.000</strong> · Medios de pago: Efectivo, Transferencia y Tarjeta (+10% Mercado Pago).</p>
-            </header>
+        <section class="armar-cumple" id="armar-cumple" aria-labelledby="titulo-armar-promo">
+            <div class="armar-cumple__contenedor">
+                <header class="armar-cumple__encabezado">
+                    <h2 id="titulo-armar-promo">Armá tu promo a medida</h2>
+                    <p>Mové la barra según tu presupuesto, te recomendamos opciones y sumá o quitá lo que quieras para
+                        tu cumple.</p>
+                </header>
 
-            <form id="form-armar-cumple" class="armar-layout">
-                <div class="armar-pasos">
-                    <!-- PASO 1: PROMOS -->
-                    <fieldset class="paso-card">
-                        <legend>1. Elegí tu promo base (obligatorio)</legend>
-                        <div class="opciones-grid" id="contenedor-promos"></div>
-                    </fieldset>
-
-                    <!-- PASO 2: DECORACIÓN TEMÁTICA (OPCIONAL) -->
-                    <fieldset class="paso-card">
-                        <legend>2. Decoración temática (opcional)</legend>
-                        <p class="paso-ayuda" id="aviso-deco">
-                            Incluida sin cargo extra en <strong>Promo 4</strong> y <strong>Promo Taller de Slime</strong>. En las demás promos tiene un adicional de <strong>$50.000</strong>.
-                        </p>
-                        <div class="campo-inline">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="incluir-decoracion" name="incluir_decoracion">
-                                <span>Agregar decoración temática</span>
-                            </label>
-                        </div>
-                        <div class="campo-form" id="bloque-tematica" hidden>
-                            <label for="tematica-elegida">Temática o personaje deseado</label>
-                            <input type="text" id="tematica-elegida" name="tematica"
-                                placeholder="Ej: Fútbol, Capibaras, Princesas, Minecraft, Neón...">
-                        </div>
-                    </fieldset>
-
-                    <!-- PASO 3: EXTRAS (OPCIONAL) -->
-                    <fieldset class="paso-card">
-                        <legend>3. Extras opcionales</legend>
-                        <p class="paso-ayuda">Podés sumar los extras que quieras a cualquiera de las promos.</p>
-                        <div class="opciones-grid" id="contenedor-extras"></div>
-                    </fieldset>
-
-                    <!-- PASO 4: DATOS DEL FESTEJO -->
-                    <fieldset class="paso-card">
-                        <legend>4. Datos del cumpleaños y contacto</legend>
-                        <div class="campos-dos-col">
-                            <div class="campo-form">
-                                <label for="nombre-cliente">Tu nombre y apellido *</label>
-                                <input type="text" id="nombre-cliente" name="nombre" required
-                                    placeholder="Ej: Lucía Gómez">
-                            </div>
-                            <div class="campo-form">
-                                <label for="cumpleanero">Nombre y edad que cumple</label>
-                                <input type="text" id="cumpleanero" name="cumpleanero"
-                                    placeholder="Ej: Mateo (6 años)">
-                            </div>
-                        </div>
-
-                        <div class="campos-dos-col">
-                            <div class="campo-form">
-                                <label for="fecha-cumple">Fecha estimada *</label>
-                                <input type="date" id="fecha-cumple" name="fecha" required>
-                            </div>
-                            <div class="campo-form">
-                                <label for="horario-cumple">Turno / horario preferido</label>
-                                <select id="horario-cumple" name="horario">
-                                    <option value="">A coordinar</option>
-                                    <option value="Mañana">Mañana</option>
-                                    <option value="Tarde">Tarde</option>
-                                    <option value="Noche">Noche</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="campo-form">
-                            <label for="notas-adicionales">Comentarios o consultas extra</label>
-                            <textarea id="notas-adicionales" name="notas" rows="3"
-                                placeholder="Cantidad aproximada de chicos/adultos, dudas, etc."></textarea>
-                        </div>
-                    </fieldset>
+                <!-- 1. Barra de presupuesto -->
+                <div class="presupuesto-box">
+                    <label for="rango-presupuesto" class="presupuesto-box__label">
+                        Tu presupuesto estimado: <strong id="valor-presupuesto">$170.000</strong>
+                    </label>
+                    <input type="range" id="rango-presupuesto" min="50000" max="500000" step="10000" value="150000">
+                    <div class="presupuesto-box__limites">
+                        <span>$50.000</span>
+                        <span>$500.000</span>
+                    </div>
                 </div>
 
-                <!-- RESUMEN EN VIVO -->
-                <aside class="resumen-cumple" aria-label="Resumen de tu cumpleaños">
-                    <div class="resumen-card">
-                        <h3>Resumen de tu cumple</h3>
-                        <div id="resumen-detalle" class="resumen-detalle"></div>
-
-                        <div class="resumen-totales">
-                            <div class="linea-total">
-                                <span>Total estimado:</span>
-                                <strong id="total-estimado">$0</strong>
-                            </div>
-                            <p class="linea-sena">Seña de reserva: <strong>$30.000</strong></p>
+                <div class="armar-cumple__grid">
+                    <!-- 2. Opciones recomendadas y seleccionables -->
+                    <div class="opciones-panel">
+                        <div class="grupo-opciones">
+                            <h3>Promos</h3>
+                            <div id="lista-promos" class="lista-cards"></div>
                         </div>
 
-                        <button type="submit" id="btn-enviar-wsp" class="btn-enviar-wsp">
-                            Enviar cumple por WhatsApp
-                        </button>
+                        <div class="grupo-opciones">
+                            <h3>Decoración</h3>
+                            <div id="lista-decoracion" class="lista-cards"></div>
+                        </div>
+
+                        <div class="grupo-opciones">
+                            <h3>Extras</h3>
+                            <div id="lista-extras" class="lista-cards"></div>
+                        </div>
                     </div>
-                </aside>
-            </form>
+
+                    <!-- 3. Resumen en vivo y envío a WhatsApp -->
+                    <aside class="resumen-panel" aria-label="Resumen de tu presupuesto">
+                        <h3>Tu armado</h3>
+
+                        <div class="campo-cliente">
+                            <label for="nombre-cliente">Tu nombre (opcional)</label>
+                            <input type="text" id="nombre-cliente" autocomplete="name" placeholder="Ej: Lucía">
+                        </div>
+
+                        <div class="campo-cliente">
+                            <label for="fecha-cliente">Fecha tentativa (opcional)</label>
+                            <input type="date" id="fecha-cliente">
+                        </div>
+
+                        <ul id="resumen-items" class="resumen-items" aria-live="polite"></ul>
+
+                        <div class="resumen-totales">
+                            <p>Presupuesto: <strong id="resumen-presupuesto">$170.000</strong></p>
+                            <p>Total armado: <strong id="total-armado">$0</strong></p>
+                            <p id="estado-presupuesto" class="estado-presupuesto" aria-live="polite"></p>
+                        </div>
+
+                        <button type="button" id="btn-whatsapp" class="btn-whatsapp">
+                            Enviar consulta por WhatsApp
+                        </button>
+                    </aside>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -182,7 +175,7 @@
 
         <div class="footer-content">
             <div class="footer-titulo">
-                <img src="/img/corona.webp" alt="" class="esclamacion">
+                <img src="img/corona.webp" alt="" aria-hidden="true" class="esclamacion" width="36" height="36">
                 <p class="footer-lead">Tu fiesta, <span>en el mejor lugar</span></p>
             </div>
 
@@ -190,8 +183,10 @@
                 <div class="footer-col">
                     <p class="footer-col-title">Mega Eventos Olavarría</p>
                     <p class="footer-text">Salón de fiestas infantiles en Olavarría, Buenos Aires.</p>
+                    <p class="footer-text">Dirección: Av. Ituzaingó 3657, Olavarría.</p>
                     <p class="footer-text">
-                        WhatsApp: <a href="tel:+5492284612081" class="footer-link">2284 612081</a>
+                        WhatsApp: <a href="https://wa.me/5492284612081" target="_blank" rel="noopener noreferrer"
+                            class="footer-link">2284 612081</a>
                     </p>
                 </div>
 
@@ -206,13 +201,7 @@
                                     d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
                             </svg>
                         </a>
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
-                            aria-label="TikTok de Mega Eventos Olavarría" class="social-link">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
-                            </svg>
-                        </a>
+
                         <a href="https://www.facebook.com/megaeventoolavarria/?locale=es_LA" target="_blank"
                             rel="noopener noreferrer" aria-label="Facebook de Mega Eventos Olavarría"
                             class="social-link">
@@ -250,8 +239,8 @@
         </a>
     </div>
 
-    <script src="/js/armaCumple.js" defer></script>
-    <script src="/js/script.js"></script>
+    <script src="js/armaTuCumple.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>

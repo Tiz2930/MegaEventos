@@ -1,32 +1,59 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Fotos del Salón y Festejos | Mega Eventos Olavarría</title>
     <meta name="description"
-        content="Salón de fiestas infantiles en Olavarría. Armá tu cumple, descubrí promos, decoraciones temáticas y un espacio seguro para chicos y grandes.">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Galeria - Mega Eventos Olavarría</title>
+        content="Mirá las fotos de Mega Eventos Olavarría: instalaciones, juegos infantiles, decoraciones temáticas, taller de slime y cumpleaños reales en nuestro salón.">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="AR-B">
+    <meta name="geo.placename" content="Olavarría">
+    <meta name="theme-color" content="#19365D">
+
+    <link rel="canonical" href="https://megaeventosolavarria.com.ar/galeria.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Mega Eventos Olavarría">
+    <meta property="og:title" content="Galería de Fotos del Salón y Festejos | Mega Eventos Olavarría">
+    <meta property="og:description"
+        content="Recorré nuestras instalaciones, juegos y ambientaciones temáticas de cumpleaños infantiles en Olavarría.">
+    <meta property="og:url" content="https://megaeventosolavarria.com.ar/galeria.html">
+    <meta property="og:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Galería de Fotos del Salón y Festejos | Mega Eventos Olavarría">
+    <meta name="twitter:description"
+        content="Conocé por dentro el salón de fiestas infantiles Mega Eventos Olavarría.">
+    <meta name="twitter:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <link rel="preload" as="image" href="img/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 </head>
 
 <body>
     <header>
         <div class="nav-div">
             <div class="logo-titulo">
-                <a href="index.html"><img src="/img/logo.webp" alt="Logo Mega Eventos Olavarría"></a>
-                <button class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
+                <a href="/">
+                    <img src="img/logo.webp" alt="Logo Mega Eventos Olavarría - Salón de fiestas infantiles" width="150"
+                        height="60">
+                </a>
+                <button type="button" class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
                     aria-controls="main-nav">
-                    &#9776; <!-- Icono de hamburguesa -->
+                    &#9776;
                 </button>
             </div>
             <div id="main-nav">
-                <nav>
+                <nav aria-label="Navegación principal">
                     <ul>
-                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="/">Inicio</a></li>
                         <li><a href="armaTuCumple.html">Armá tu cumple</a></li>
                         <li><a href="promos.html">Promos</a></li>
-                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="galeria.html" aria-current="page">Galería</a></li>
                         <li><a href="contacto.html">Contacto</a></li>
                     </ul>
                 </nav>
@@ -48,10 +75,10 @@
     <main>
         <section class="banner banner-galeria" aria-label="Galería de fotos Mega Eventos Olavarría">
             <div class="texto-superpuesto-banner">
-                <span>Conocé nuestras instalaciones</span>
                 <h1 class="titulo-banner">
+                    <span class="subtitulo-banner">Conocé nuestras instalaciones</span>
                     Mega Eventos
-                    <span class="ciudad">Galeria</span>
+                    <span class="ciudad">Galería</span>
                 </h1>
                 <p>Recorré los espacios, juegos y ambientaciones de nuestros últimos festejos.</p>
                 <a href="#galeria-fotos">Ver fotos del salón</a>
@@ -70,7 +97,7 @@
 
         <section id="galeria-fotos" class="galeria-page" aria-labelledby="titulo-galeria">
             <header class="galeria-header">
-                <h1 id="titulo-galeria">Galería del salón en Olavarría</h1>
+                <h2 id="titulo-galeria">Galería del salón en Olavarría</h2>
                 <p>Conocé los juegos, decoraciones temáticas y espacios de Mega Eventos para cumpleaños infantiles.</p>
             </header>
 
@@ -116,7 +143,7 @@
 
         <div class="footer-content">
             <div class="footer-titulo">
-                <img src="/img/corona.webp" alt="" class="esclamacion">
+                <img src="img/corona.webp" alt="" aria-hidden="true" class="esclamacion" width="36" height="36">
                 <p class="footer-lead">Tu fiesta, <span>en el mejor lugar</span></p>
             </div>
 
@@ -124,8 +151,10 @@
                 <div class="footer-col">
                     <p class="footer-col-title">Mega Eventos Olavarría</p>
                     <p class="footer-text">Salón de fiestas infantiles en Olavarría, Buenos Aires.</p>
+                    <p class="footer-text">Dirección: Completar calle y altura, Olavarría.</p>
                     <p class="footer-text">
-                        WhatsApp: <a href="tel:+5492284612081" class="footer-link">2284 612081</a>
+                        WhatsApp: <a href="https://wa.me/5492284612081" target="_blank" rel="noopener noreferrer"
+                            class="footer-link">2284 612081</a>
                     </p>
                 </div>
 
@@ -138,14 +167,6 @@
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                                 <path
                                     d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
-                            </svg>
-                        </a>
-
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
-                            aria-label="TikTok de Mega Eventos Olavarría" class="social-link">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
                             </svg>
                         </a>
 
@@ -204,7 +225,7 @@
         </a>
     </div>
 
-    <script src="/js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>

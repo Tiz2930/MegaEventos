@@ -1,13 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promos y Precios de Cumpleaños | Mega Eventos Olavarría</title>
     <meta name="description"
-        content="Salón de fiestas infantiles en Olavarría. Armá tu cumple, descubrí promos, decoraciones temáticas y un espacio seguro para chicos y grandes.">
-    <title>Promos | Mega Eventos Olavarría</title>
-    <link rel="stylesheet" href="/css/style.css">
+        content="Conocé nuestras 5 promos para fiestas infantiles en Olavarría y servicios extras: decoración temática, taller de slime, cascada de chocolate y más. ¡Consultá precios!">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="AR-B">
+    <meta name="geo.placename" content="Olavarría">
+    <meta name="theme-color" content="#19365D">
+
+    <link rel="canonical" href="https://megaeventosolavarria.com.ar/promos.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Mega Eventos Olavarría">
+    <meta property="og:title" content="Promos y Precios de Cumpleaños | Mega Eventos Olavarría">
+    <meta property="og:description"
+        content="Elegí entre 5 promos completas para festejar cumpleaños infantiles en Olavarría y sumá extras como taller de slime o cascada de chocolate.">
+    <meta property="og:url" content="https://megaeventosolavarria.com.ar/promos.html">
+    <meta property="og:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Promos y Precios de Cumpleaños | Mega Eventos Olavarría">
+    <meta name="twitter:description"
+        content="Descubrí las promos y servicios extras para cumpleaños infantiles en Mega Eventos Olavarría.">
+    <meta name="twitter:image" content="https://megaeventosolavarria.com.ar/img/salon/salon1.webp">
+
+    <link rel="preload" as="image" href="img/logo.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 </head>
 
 <body>
@@ -15,8 +39,9 @@
     <header>
         <div class="nav-div">
             <div class="logo-titulo">
-                <a href="index.html">
-                    <img src="/img/logo.webp" alt="Logo Mega Eventos Olavarría">
+                <a href="/">
+                    <img src="img/logo.webp" alt="Logo Mega Eventos Olavarría - Salón de fiestas infantiles" width="150"
+                        height="60">
                 </a>
                 <button type="button" class="menu" aria-label="Abrir menú de navegación" aria-expanded="false"
                     aria-controls="main-nav">
@@ -26,7 +51,7 @@
 
             <nav id="main-nav" aria-label="Navegación principal">
                 <ul>
-                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="/">Inicio</a></li>
                     <li><a href="armaTuCumple.html">Armá tu cumple</a></li>
                     <li><a href="promos.html" aria-current="page">Promos</a></li>
                     <li><a href="galeria.html">Galería</a></li>
@@ -52,13 +77,13 @@
         <!-- Banner principal -->
         <section class="banner">
             <div class="texto-superpuesto-banner">
-                <span>Conocé nuestras opciones para tu festejo</span>
                 <h1 class="titulo-banner">
+                    <span class="subtitulo-banner">Conocé nuestras opciones para tu festejo</span>
                     Mega Eventos
                     <span class="ciudad">Promos y extras</span>
                 </h1>
-                <p>Recorré las opciones y extras que ofrecemos para nuestros festejos.</p>
-                <a href="#tabla-promos">Ver promos</a>
+                <p>Recorré las opciones y extras que ofrecemos para cumpleaños infantiles en Olavarría.</p>
+                <a href="#tabla-promos">Ver promos de cumpleaños</a>
             </div>
 
             <div class="wave">
@@ -72,11 +97,11 @@
         </section>
 
         <!-- Promociones y extras -->
-        <section class="tabla-promos" id="tabla-promos">
+        <section class="tabla-promos" id="tabla-promos" aria-labelledby="titulo-promos">
             <div class="texto-tablas-promos">
                 <p>Contamos con</p>
-                <h2>5 Promos</h2>
-                <p>increibles</p>
+                <h2 id="titulo-promos">5 Promos</h2>
+                <p>increíbles</p>
             </div>
 
             <div class="promos-container">
@@ -87,15 +112,16 @@
                         <p>$170.000</p>
                     </div>
                     <ul>
-                        <li>2HS y media de salon</li>
-                        <li>Atencion a mesas</li>
-                        <li>Atencion de niños</li>
+                        <li>2hs y media de salón</li>
+                        <li>Atención a mesas</li>
+                        <li>Atención de niños</li>
                         <li>Tarjeta digital</li>
-                        <li>Maquillaje artistico</li>
+                        <li>Maquillaje artístico</li>
                     </ul>
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20la%20Promo%201%20(%24170.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre Promo 1">Elegir</a>
                 </article>
 
                 <!-- PROMO 2 -->
@@ -112,7 +138,8 @@
                     </ul>
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20la%20Promo%202%20(%24210.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre Promo 2">Elegir</a>
                 </article>
 
                 <!-- PROMO 3 -->
@@ -125,11 +152,12 @@
                         <li><span>Todo lo de la PROMO 1 y 2</span></li>
                         <li>Panchos para los <span>niños</span></li>
                         <li>Snacks</li>
-                        <li>Gasesosas</li>
+                        <li>Gaseosas</li>
                     </ul>
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20la%20Promo%203%20(%24230.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre Promo 3">Elegir</a>
                 </article>
 
                 <!-- PROMO 4 -->
@@ -139,13 +167,14 @@
                         <p>$290.000</p>
                     </div>
                     <ul>
-                        <li><span>Todo lo de la PROMO 1,2 y 3</span></li>
+                        <li><span>Todo lo de la PROMO 1, 2 y 3</span></li>
                         <li>Cascada de chocolate</li>
-                        <li>Decoracion tematica a eleccion</li>
+                        <li>Decoración temática a elección</li>
                     </ul>
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20la%20Promo%204%20(%24290.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre Promo 4">Elegir</a>
                 </article>
 
                 <!-- PROMO 5 -->
@@ -155,30 +184,34 @@
                         <p>$250.000</p>
                     </div>
                     <ul>
-                        <li>2HS y media de salon</li>
-                        <li>Atencion a mesas</li>
-                        <li>Decoracion tematica a eleccion</li>
+                        <li>2hs y media de salón</li>
+                        <li>Atención a mesas</li>
+                        <li>Decoración temática a elección</li>
                         <li>Taller de slime</li>
                     </ul>
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20la%20Promo%20taller%20de%20slime%20(%24250.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre Promo taller de slime">Elegir</a>
                 </article>
             </div>
 
-            <div class="tabla-extras">
-                <h2>EXTRAS</h2>
-                <p>Podes agregarlos a cualquiera de tus promos</p>
+            <div class="tabla-extras" aria-labelledby="titulo-extras">
+                <h2 id="titulo-extras">EXTRAS</h2>
+                <p>Podés agregarlos a cualquiera de tus promos</p>
+
                 <!-- EXTRA 1 -->
                 <article class="card-extras">
                     <div class="header-card">
-                        <h3>Decoracion tematica</h3>
+                        <h3>Decoración temática</h3>
                         <p>$50.000</p>
                     </div>
-                    <img src="/img/Decoracion.webp" alt="Extra: Decoración temática">
+                    <img src="img/Decoracion.webp" alt="Decoración temática personalizada para cumpleaños infantiles"
+                        width="300" height="200" loading="lazy">
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20el%20extra%20Decoraci%C3%B3n%20tem%C3%A1tica%20(%2450.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre extra Decoración temática">Elegir</a>
                 </article>
 
                 <!-- EXTRA 2 -->
@@ -187,10 +220,12 @@
                         <h3>Taller de slime</h3>
                         <p>$50.000</p>
                     </div>
-                    <img src="/img/tallerSlime.webp" alt="Extra: Taller de slime">
+                    <img src="img/tallerSlime.webp" alt="Taller de slime recreativo para fiestas infantiles"
+                        width="300" height="200" loading="lazy">
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20el%20extra%20Taller%20de%20slime%20(%2450.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre extra Taller de slime">Elegir</a>
                 </article>
 
                 <!-- EXTRA 3 -->
@@ -199,10 +234,12 @@
                         <h3>Cascada de chocolate</h3>
                         <p>$80.000</p>
                     </div>
-                    <img src="/img/cascadaChocolate.webp" alt="Extra: Cascada de chocolate">
+                    <img src="img/cascadaChocolate.webp" alt="Cascada de chocolate para mesa dulce en cumpleaños"
+                        width="300" height="200" loading="lazy">
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20el%20extra%20Cascada%20de%20chocolate%20(%2480.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre extra Cascada de chocolate">Elegir</a>
                 </article>
 
                 <!-- EXTRA 4 -->
@@ -211,10 +248,12 @@
                         <h3>Party Donuts</h3>
                         <p>$50.000</p>
                     </div>
-                    <img src="/img/partyDonuts.webp" alt="Extra: Party Donuts">
+                    <img src="img/partyDonuts.webp" alt="Servicio de Party Donuts para eventos infantiles"
+                        width="300" height="200" loading="lazy">
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20el%20extra%20Party%20Donuts%20(%2450.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre extra Party Donuts">Elegir</a>
                 </article>
 
                 <!-- EXTRA 5 -->
@@ -223,10 +262,12 @@
                         <h3>Merienda saludable</h3>
                         <p>$60.000</p>
                     </div>
-                    <img src="/img/meriendaSaludable.webp" alt="Extra: Merienda saludable">
+                    <img src="img/meriendaSaludable.webp" alt="Opción de merienda saludable para fiestas infantiles"
+                        width="300" height="200" loading="lazy">
                     <a class="btn-elegir"
                         href="https://wa.me/5492284612081?text=Hola!%20Quiero%20m%C3%A1s%20info%20sobre%20el%20extra%20Merienda%20saludable%20(%2460.000)%20para%20organizar%20mi%20fiesta%20en%20Mega%20Eventos"
-                        target="_blank" rel="noopener noreferrer">Elegir</a>
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Consultar por WhatsApp sobre extra Merienda saludable">Elegir</a>
                 </article>
             </div>
         </section>
@@ -245,7 +286,7 @@
 
         <div class="footer-content">
             <div class="footer-titulo">
-                <img src="/img/corona.webp" alt="" class="esclamacion">
+                <img src="img/corona.webp" alt="" aria-hidden="true" class="esclamacion" width="36" height="36">
                 <p class="footer-lead">Tu fiesta, <span>en el mejor lugar</span></p>
             </div>
 
@@ -253,8 +294,10 @@
                 <div class="footer-col">
                     <p class="footer-col-title">Mega Eventos Olavarría</p>
                     <p class="footer-text">Salón de fiestas infantiles en Olavarría, Buenos Aires.</p>
+                    <p class="footer-text">Dirección: Completar calle y altura, Olavarría.</p>
                     <p class="footer-text">
-                        WhatsApp: <a href="tel:+5492284612081" class="footer-link">2284 612081</a>
+                        WhatsApp: <a href="https://wa.me/5492284612081" target="_blank" rel="noopener noreferrer"
+                            class="footer-link">2284 612081</a>
                     </p>
                 </div>
 
@@ -267,14 +310,6 @@
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                                 <path
                                     d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
-                            </svg>
-                        </a>
-
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
-                            aria-label="TikTok de Mega Eventos Olavarría" class="social-link">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                                <path
-                                    d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
                             </svg>
                         </a>
 
@@ -335,7 +370,7 @@
         </a>
     </aside>
 
-    <script src="/js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>

@@ -1,259 +1,365 @@
-(function () {
-    const TELEFONO_WSP = "5492284612081";
-    const PRECIO_DECO_EXTRA = 50000;
-    const SENA_RESERVA = 30000;
+document.addEventListener("DOMContentLoaded", () => {
+    const TELEFONO_WHATSAPP = "5492284612081";
+    const DESCUENTO_WEB = 0.05;
+    const PRESUPUESTO_MINIMO = 170000;
+    const PRESUPUESTO_MAXIMO = 450000;
+    const PRESUPUESTO_INICIAL = 261000;
 
-    const PROMOS = [
-        {
-            id: "promo-1",
-            nombre: "Promo 1",
-            precio: 150000,
-            incluyeDeco: false,
-            incluyeSlime: false,
-            detalle: "2 hs y media de salón · Atención de mesas · Atención de niños · Tarjeta digital · Maquillaje artístico"
-        },
-        {
-            id: "promo-2",
-            nombre: "Promo 2",
-            precio: 190000,
-            incluyeDeco: false,
-            incluyeSlime: false,
-            detalle: "Todo lo de Promo 1 + Globos · Piñata · Sorpresitas"
-        },
-        {
-            id: "promo-3",
-            nombre: "Promo 3",
-            precio: 210000,
-            incluyeDeco: false,
-            incluyeSlime: false,
-            detalle: "Todo lo de Promo 1 y 2 + Panchos para los niños · Snacks · Gaseosas"
-        },
-        {
-            id: "promo-4",
-            nombre: "Promo 4",
-            precio: 270000,
-            incluyeDeco: true,
-            incluyeSlime: false,
-            detalle: "Todo lo de Promo 1, 2 y 3 + Cascada de chocolate · Decoración temática a elección"
-        },
-        {
-            id: "promo-slime",
-            nombre: "Promo Taller de Slime",
-            precio: 230000,
-            incluyeDeco: true,
-            incluyeSlime: true,
-            detalle: "2 hs y media de salón · Atención de niños y adultos · Decoración temática a elección · Taller de slime"
-        }
-    ];
+    const CATALOGO = {
+        promos: [
+            {
+                id: "promo-1",
+                nombre: "Promo 1",
+                precio: 170000,
+                detalle: "2 hs y media de salón, atención de mesas, atención de niños, tarjeta digital y maquillaje artístico",
+                incluyeIds: [],
+                aclaracionExtra: ""
+            },
+            {
+                id: "promo-2",
+                nombre: "Promo 2",
+                precio: 210000,
+                detalle: "Todo lo de Promo 1 + globos, piñata y sorpresitas",
+                incluyeIds: [],
+                aclaracionExtra: "Incluye todo lo de Promo 1 + globos, piñata y sorpresitas."
+            },
+            {
+                id: "promo-3",
+                nombre: "Promo 3",
+                precio: 230000,
+                detalle: "Todo lo de Promo 1 y 2 + panchos para los niños, snacks y gaseosas",
+                incluyeIds: [],
+                aclaracionExtra: "Incluye todo lo de Promo 1 y 2 + panchos, snacks y gaseosas."
+            },
+            {
+                id: "promo-4",
+                nombre: "Promo 4",
+                precio: 290000,
+                detalle: "Todo lo de Promo 1, 2 y 3 + cascada de chocolate y decoración temática a elección",
+                incluyeIds: ["deco-tematica", "extra-cascada"],
+                aclaracionExtra: "Ya incluye Cascada de chocolate y Decoración temática sin cargo adicional."
+            },
+            {
+                id: "promo-slime",
+                nombre: "Promo Taller de Slime",
+                precio: 250000,
+                detalle: "2 hs y media de salón, atención de niños y adultos, decoración temática a elección y taller de slime",
+                incluyeIds: ["deco-tematica", "extra-slime"],
+                aclaracionExtra: "Ya incluye Decoración temática y Taller de slime sin cargo adicional."
+            }
+        ],
+        decoracion: [
+            {
+                id: "deco-tematica",
+                nombre: "Decoración temática",
+                precio: 50000,
+                detalle: "Ambientación temática para agregar a cualquiera de tus promos"
+            }
+        ],
+        extras: [
+            {
+                id: "extra-slime",
+                nombre: "Taller de slime",
+                precio: 50000,
+                detalle: "Actividad extra para sumar a tu promo"
+            },
+            {
+                id: "extra-cascada",
+                nombre: "Cascada de chocolate",
+                precio: 80000,
+                detalle: "Cascada de chocolate extra para tu fiesta"
+            },
+            {
+                id: "extra-donuts",
+                nombre: "Party donuts",
+                precio: 50000,
+                detalle: "Donuts extra para sumar a la mesa"
+            },
+            {
+                id: "extra-merienda-saludable",
+                nombre: "Merienda saludable",
+                precio: 60000,
+                detalle: "Cereales, frutas y aguas saborizadas"
+            }
+        ]
+    };
 
-    const EXTRAS = [
-        { id: "taller-slime", nombre: "Taller de Slime", precio: 40000, bloqueaConSlime: true },
-        { id: "cascada-chocolate", nombre: "Cascada de Chocolate", precio: 70000, bloqueaConPromo4: true },
-        { id: "party-donuts", nombre: "Party Donuts", precio: 70000 },
-        { id: "merienda-saludable", nombre: "Merienda Saludable (cereales, frutas, aguas saborizadas)", precio: 50000 }
-    ];
+    const PROMO_IDS = new Set(CATALOGO.promos.map((p) => p.id));
 
-    const contenedorPromos = document.getElementById("contenedor-promos");
-    const contenedorExtras = document.getElementById("contenedor-extras");
-    const checkDeco = document.getElementById("incluir-decoracion");
-    const bloqueTematica = document.getElementById("bloque-tematica");
-    const inputTematica = document.getElementById("tematica-elegida");
-    const avisoDeco = document.getElementById("aviso-deco");
-    const resumenDetalle = document.getElementById("resumen-detalle");
-    const totalEstimadoEl = document.getElementById("total-estimado");
-    const form = document.getElementById("form-armar-cumple");
+    const elRango = document.getElementById("rango-presupuesto");
+    const elValorPresupuesto = document.getElementById("valor-presupuesto");
+    const elResumenPresupuesto = document.getElementById("resumen-presupuesto");
+    const elListaPromos = document.getElementById("lista-promos");
+    const elListaDecoracion = document.getElementById("lista-decoracion");
+    const elListaExtras = document.getElementById("lista-extras");
+    const elResumenItems = document.getElementById("resumen-items");
+    const elTotalArmado = document.getElementById("total-armado");
+    const elEstadoPresupuesto = document.getElementById("estado-presupuesto");
+    const elBtnWhatsapp = document.getElementById("btn-whatsapp");
+    const elNombre = document.getElementById("nombre-cliente");
+    const elFecha = document.getElementById("fecha-cliente");
 
-    if (!contenedorPromos || !contenedorExtras || !form) {
-        console.warn("Faltan elementos del configurador en armaTuCumple.html");
+    if (!elRango || !elListaPromos || !elListaDecoracion || !elListaExtras || !elBtnWhatsapp) {
+        console.error("Faltan elementos requeridos en armaTuCumple.html");
         return;
     }
 
-    const formatoARS = new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        maximumFractionDigits: 0
-    });
-
-    function renderOpciones() {
-        contenedorPromos.innerHTML = PROMOS.map(function (promo, index) {
-            return (
-                '<label class="opcion-card">' +
-                '<input type="radio" name="promo" value="' + promo.id + '" ' + (index === 0 ? "checked" : "") + ">" +
-                '<div class="opcion-info">' +
-                '<div class="opcion-top">' +
-                "<strong>" + promo.nombre + "</strong>" +
-                '<span class="opcion-precio">' + formatoARS.format(promo.precio) + "</span>" +
-                "</div>" +
-                '<p class="opcion-desc">' + promo.detalle + "</p>" +
-                "</div>" +
-                "</label>"
-            );
-        }).join("");
-
-        contenedorExtras.innerHTML = EXTRAS.map(function (extra) {
-            return (
-                '<label class="opcion-card" data-extra-id="' + extra.id + '">' +
-                '<input type="checkbox" name="extras" value="' + extra.id + '">' +
-                '<div class="opcion-info">' +
-                '<div class="opcion-top">' +
-                "<strong>" + extra.nombre + "</strong>" +
-                '<span class="opcion-precio">+' + formatoARS.format(extra.precio) + "</span>" +
-                "</div>" +
-                "</div>" +
-                "</label>"
-            );
-        }).join("");
+    elRango.min = String(PRESUPUESTO_MINIMO);
+    elRango.max = String(PRESUPUESTO_MAXIMO);
+    elRango.step = "5000";
+    if (!elRango.dataset.inicializado) {
+        elRango.value = String(PRESUPUESTO_INICIAL);
+        elRango.dataset.inicializado = "true";
     }
 
-    function obtenerPromoSeleccionada() {
-        const marcada = form.querySelector('input[name="promo"]:checked');
-        const idMarcado = marcada ? marcada.value : "promo-1";
-        return PROMOS.find(function (p) { return p.id === idMarcado; }) || PROMOS[0];
+    const estado = {
+        presupuesto: Math.max(PRESUPUESTO_MINIMO, Number(elRango.value) || PRESUPUESTO_INICIAL),
+        seleccionados: new Set()
+    };
+
+    function formatoARS(monto) {
+        return new Intl.NumberFormat("es-AR", {
+            style: "currency",
+            currency: "ARS",
+            maximumFractionDigits: 0
+        }).format(Math.round(monto));
     }
 
-    function obtenerExtrasSeleccionados(promo) {
-        const checkboxes = Array.from(form.querySelectorAll('input[name="extras"]'));
-        return EXTRAS.filter(function (extra) {
-            const cb = checkboxes.find(function (el) { return el.value === extra.id; });
-            const card = cb ? cb.closest(".opcion-card") : null;
-            const yaIncluidoEnPromo =
-                (extra.bloqueaConSlime && promo.incluyeSlime) ||
-                (extra.bloqueaConPromo4 && promo.id === "promo-4");
+    function precioConDescuento(precioOriginal) {
+        return Math.round(Number(precioOriginal) * (1 - DESCUENTO_WEB));
+    }
 
-            if (cb) {
-                cb.disabled = yaIncluidoEnPromo;
-                if (yaIncluidoEnPromo) {
-                    cb.checked = false;
-                }
-            }
-            if (card) {
-                card.classList.toggle("opcion-incluida", yaIncluidoEnPromo);
-            }
+    function obtenerTodosLosItems() {
+        const base = [
+            ...CATALOGO.promos.map((item) => ({ ...item, categoria: "Promo" })),
+            ...CATALOGO.decoracion.map((item) => ({ ...item, categoria: "Decoración" })),
+            ...CATALOGO.extras.map((item) => ({ ...item, categoria: "Extra" }))
+        ];
 
-            return Boolean(cb && cb.checked && !yaIncluidoEnPromo);
+        return base.map((item) => {
+            const precioOriginal = Number(item.precio) || 0;
+            return {
+                ...item,
+                precioOriginal,
+                precioFinal: precioConDescuento(precioOriginal)
+            };
         });
     }
 
-    function actualizarResumen() {
-        const promo = obtenerPromoSeleccionada();
-        const extrasElegidos = obtenerExtrasSeleccionados(promo);
+    function alternarSeleccion(itemId) {
+        const esPromo = PROMO_IDS.has(itemId);
 
-        if (promo.incluyeDeco) {
-            checkDeco.checked = true;
-            bloqueTematica.hidden = false;
-            bloqueTematica.style.display = "block";
-            avisoDeco.innerHTML = "<strong>" + promo.nombre + "</strong> ya incluye <strong>Decoración temática a elección</strong> sin costo adicional.";
+        if (estado.seleccionados.has(itemId)) {
+            estado.seleccionados.delete(itemId);
         } else {
-            bloqueTematica.hidden = !checkDeco.checked;
-            bloqueTematica.style.display = checkDeco.checked ? "block" : "none";
-            avisoDeco.innerHTML = "Decoración temática opcional: <strong>+" + formatoARS.format(PRECIO_DECO_EXTRA) + "</strong>.";
+            if (esPromo) {
+                PROMO_IDS.forEach((idPromo) => estado.seleccionados.delete(idPromo));
+            }
+            estado.seleccionados.add(itemId);
         }
 
-        let total = promo.precio;
-        const costoDeco = promo.incluyeDeco ? 0 : (checkDeco.checked ? PRECIO_DECO_EXTRA : 0);
-        total += costoDeco;
-
-        for (let i = 0; i < extrasElegidos.length; i++) {
-            total += extrasElegidos[i].precio;
-        }
-
-        const tematicaTexto = inputTematica.value.trim();
-        let htmlResumen =
-            '<div class="resumen-item">' +
-            "<span><strong>" + promo.nombre + "</strong></span>" +
-            "<span>" + formatoARS.format(promo.precio) + "</span>" +
-            "</div>" +
-            '<p class="resumen-sub">' + promo.detalle + "</p>";
-
-        if (promo.incluyeDeco || checkDeco.checked) {
-            const etiquetaDeco = tematicaTexto ? ": <em>" + tematicaTexto + "</em>" : "";
-            const valorDeco = promo.incluyeDeco ? "Incluida" : formatoARS.format(costoDeco);
-            htmlResumen +=
-                '<div class="resumen-item">' +
-                "<span>Decoración temática" + etiquetaDeco + "</span>" +
-                "<span>" + valorDeco + "</span>" +
-                "</div>";
-        }
-
-        for (let j = 0; j < extrasElegidos.length; j++) {
-            htmlResumen +=
-                '<div class="resumen-item">' +
-                "<span>Extra: " + extrasElegidos[j].nombre + "</span>" +
-                "<span>" + formatoARS.format(extrasElegidos[j].precio) + "</span>" +
-                "</div>";
-        }
-
-        resumenDetalle.innerHTML = htmlResumen;
-        if (totalEstimadoEl) {
-            totalEstimadoEl.textContent = formatoARS.format(total);
-        }
-
-        return {
-            promo: promo,
-            extrasElegidos: extrasElegidos,
-            incluyeDeco: promo.incluyeDeco || checkDeco.checked,
-            costoDeco: costoDeco,
-            tematicaTexto: tematicaTexto,
-            total: total
-        };
+        actualizarUI();
     }
 
-    form.addEventListener("change", actualizarResumen);
-    inputTematica.addEventListener("input", actualizarResumen);
+    // Función pura: no modifica estado.seleccionados
+    function obtenerIncluidosPorPromos(todosLosItems) {
+        const mapaIncluidos = new Map();
 
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
+        CATALOGO.promos.forEach((promo) => {
+            if (estado.seleccionados.has(promo.id) && Array.isArray(promo.incluyeIds)) {
+                promo.incluyeIds.forEach((idIncluido) => {
+                    if (!mapaIncluidos.has(idIncluido)) {
+                        const itemRef = todosLosItems.find((i) => i.id === idIncluido);
+                        if (itemRef) {
+                            mapaIncluidos.set(idIncluido, {
+                                item: itemRef,
+                                promoNombre: promo.nombre
+                            });
+                        }
+                    }
+                });
+            }
+        });
 
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
+        return mapaIncluidos;
+    }
+
+    function renderGrupo(itemsConPrecio, contenedor, mapaIncluidos) {
+        contenedor.innerHTML = "";
+
+        itemsConPrecio.forEach((item) => {
+            const infoIncluido = mapaIncluidos.get(item.id);
+            const yaVieneIncluido = Boolean(infoIncluido);
+            const seleccionado = !yaVieneIncluido && estado.seleccionados.has(item.id);
+            const recomendado = item.precioFinal <= estado.presupuesto;
+
+            const card = document.createElement("div");
+            card.className = [
+                "card-opcion",
+                seleccionado ? "card-opcion--activa" : "",
+                recomendado && !yaVieneIncluido ? "card-opcion--recomendada" : "",
+                yaVieneIncluido ? "card-opcion--incluida" : ""
+            ]
+                .filter(Boolean)
+                .join(" ");
+
+            const textoAclaracion = yaVieneIncluido
+                ? `<p class="card-opcion__aclaracion">✓ Ya viene incluido en <strong>${infoIncluido.promoNombre}</strong>.</p>`
+                : item.aclaracionExtra
+                    ? `<p class="card-opcion__aclaracion">ℹ ${item.aclaracionExtra}</p>`
+                    : "";
+
+            const htmlPrecio = yaVieneIncluido
+                ? "<strong>Incluido ($0)</strong>"
+                : `
+          <div class="precio-descuento">
+            <del class="precio-tachado">${formatoARS(item.precioOriginal)}</del>
+            <strong>${formatoARS(item.precioFinal)}</strong>
+            <span class="badge-off">5% OFF</span>
+          </div>
+        `;
+
+            card.innerHTML = `
+        <div class="card-opcion__info">
+          <div class="card-opcion__top">
+            <h3>${item.nombre}</h3>
+            ${recomendado && !yaVieneIncluido ? '<span class="badge-recom">Recomendado</span>' : ""}
+            ${yaVieneIncluido ? '<span class="badge-incluido">Incluido</span>' : ""}
+          </div>
+          <p>${item.detalle}</p>
+          ${textoAclaracion}
+          ${htmlPrecio}
+        </div>
+        <button type="button" class="btn-toggle" ${yaVieneIncluido ? "disabled" : ""}>
+          ${yaVieneIncluido ? "Incluido" : seleccionado ? "Quitar" : "Agregar"}
+        </button>
+      `;
+
+            const btn = card.querySelector(".btn-toggle");
+            if (!yaVieneIncluido) {
+                btn.addEventListener("click", () => alternarSeleccion(item.id));
+            }
+
+            contenedor.appendChild(card);
+        });
+    }
+
+    function obtenerSeleccionCobrada(todosLosItems, mapaIncluidos) {
+        return todosLosItems.filter(
+            (item) => !mapaIncluidos.has(item.id) && estado.seleccionados.has(item.id)
+        );
+    }
+
+    function actualizarResumen(todosLosItems, mapaIncluidos) {
+        const elegidos = obtenerSeleccionCobrada(todosLosItems, mapaIncluidos);
+        const total = elegidos.reduce((acc, item) => acc + item.precioFinal, 0);
+
+        if (elValorPresupuesto) elValorPresupuesto.textContent = formatoARS(estado.presupuesto);
+        if (elResumenPresupuesto) elResumenPresupuesto.textContent = formatoARS(estado.presupuesto);
+        if (elTotalArmado) elTotalArmado.textContent = formatoARS(total);
+
+        if (elResumenItems) {
+            const incluidosLista = Array.from(mapaIncluidos.values());
+
+            if (elegidos.length === 0 && incluidosLista.length === 0) {
+                elResumenItems.innerHTML = '<li class="resumen-vacio">Todavía no agregaste opciones (5% OFF aplicado).</li>';
+            } else {
+                const htmlElegidos = elegidos.map(
+                    (item) => `
+            <li>
+              <span>[${item.categoria}] ${item.nombre} <em>(5% OFF)</em></span>
+              <strong>${formatoARS(item.precioFinal)}</strong>
+            </li>
+          `
+                );
+
+                const htmlIncluidos = incluidosLista.map(
+                    ({ item, promoNombre }) => `
+            <li class="resumen-item--incluido">
+              <span>[${item.categoria}] ${item.nombre} <em>(incluido en ${promoNombre})</em></span>
+              <strong>$0</strong>
+            </li>
+          `
+                );
+
+                elResumenItems.innerHTML = [...htmlElegidos, ...htmlIncluidos].join("");
+            }
         }
 
-        const estado = actualizarResumen();
-        const nombre = document.getElementById("nombre-cliente").value.trim();
-        const cumpleanero = document.getElementById("cumpleanero").value.trim();
-        const fecha = document.getElementById("fecha-cumple").value;
-        const horario = document.getElementById("horario-cumple").value;
-        const notas = document.getElementById("notas-adicionales").value.trim();
-
-        if (!nombre || !fecha) {
-            alert("Completá tu nombre y la fecha estimada del cumpleaños.");
-            return;
+        if (elEstadoPresupuesto) {
+            if (total === 0) {
+                elEstadoPresupuesto.textContent = "Todas las opciones tienen 5% de descuento aplicado.";
+                elEstadoPresupuesto.className = "estado-presupuesto estado-presupuesto--ok";
+            } else if (total <= estado.presupuesto) {
+                elEstadoPresupuesto.textContent = `Entra en tu presupuesto con 5% OFF (te sobran ${formatoARS(estado.presupuesto - total)}).`;
+                elEstadoPresupuesto.className = "estado-presupuesto estado-presupuesto--ok";
+            } else {
+                elEstadoPresupuesto.textContent = `Supera tu presupuesto por ${formatoARS(total - estado.presupuesto)} (con 5% OFF ya aplicado).`;
+                elEstadoPresupuesto.className = "estado-presupuesto estado-presupuesto--alerta";
+            }
         }
+    }
 
-        const fechaFormateada = fecha.split("-").reverse().join("/");
+    function actualizarUI() {
+        const todosLosItems = obtenerTodosLosItems();
+        const mapaIncluidos = obtenerIncluidosPorPromos(todosLosItems);
 
-        const lineas = [
-            "¡Hola Mega Eventos Olavarría! Quiero armar mi cumpleaños:",
-            "",
-            "• *Promo elegida:* " + estado.promo.nombre + " (" + formatoARS.format(estado.promo.precio) + ")"
-        ];
+        const promosConPrecio = todosLosItems.filter((i) => i.categoria === "Promo");
+        const decoConPrecio = todosLosItems.filter((i) => i.categoria === "Decoración");
+        const extrasConPrecio = todosLosItems.filter((i) => i.categoria === "Extra");
 
-        if (estado.incluyeDeco) {
-            const detalleDeco = estado.promo.incluyeDeco ? "incluida en promo" : formatoARS.format(estado.costoDeco);
-            lineas.push("• *Decoración temática:* " + (estado.tematicaTexto || "A definir") + " (" + detalleDeco + ")");
-        }
+        renderGrupo(promosConPrecio, elListaPromos, mapaIncluidos);
+        renderGrupo(decoConPrecio, elListaDecoracion, mapaIncluidos);
+        renderGrupo(extrasConPrecio, elListaExtras, mapaIncluidos);
+        actualizarResumen(todosLosItems, mapaIncluidos);
+    }
 
-        if (estado.extrasElegidos.length > 0) {
-            const listaExtras = estado.extrasElegidos
-                .map(function (e) { return e.nombre + " (" + formatoARS.format(e.precio) + ")"; })
-                .join(", ");
-            lineas.push("• *Extras:* " + listaExtras);
-        }
-
-        lineas.push("• *Total estimado:* " + formatoARS.format(estado.total));
-        lineas.push("• *Seña de reserva:* " + formatoARS.format(SENA_RESERVA));
-        lineas.push("", "*Datos del festejo:*");
-        lineas.push("- Contacto: " + nombre);
-        if (cumpleanero) lineas.push("- Cumpleañero/a: " + cumpleanero);
-        lineas.push("- Fecha estimada: " + fechaFormateada);
-        if (horario) lineas.push("- Turno/horario: " + horario);
-        if (notas) lineas.push("- Comentarios: " + notas);
-
-        const urlWsp = "https://wa.me/" + TELEFONO_WSP + "?text=" + encodeURIComponent(lineas.join("\n"));
-        window.location.href = urlWsp;
+    elRango.addEventListener("input", (e) => {
+        estado.presupuesto = Math.max(PRESUPUESTO_MINIMO, Number(e.target.value) || PRESUPUESTO_MINIMO);
+        actualizarUI();
     });
 
-    renderOpciones();
-    actualizarResumen();
-})();
+    elBtnWhatsapp.addEventListener("click", () => {
+        const todosLosItems = obtenerTodosLosItems();
+        const mapaIncluidos = obtenerIncluidosPorPromos(todosLosItems);
+        const elegidos = obtenerSeleccionCobrada(todosLosItems, mapaIncluidos);
+        const total = elegidos.reduce((acc, item) => acc + item.precioFinal, 0);
+        const nombre = elNombre ? elNombre.value.trim() : "";
+        const fecha = elFecha ? elFecha.value : "";
+
+        const lineas = [
+            "¡Hola Mega Eventos Olavarría! Quiero consultar por este armado (con 5% de descuento):",
+            nombre ? `• Nombre: ${nombre}` : null,
+            fecha ? `• Fecha tentativa: ${fecha}` : null,
+            `• Presupuesto estimado: ${formatoARS(estado.presupuesto)}`,
+            "",
+            "Opciones seleccionadas (5% OFF):"
+        ].filter(Boolean);
+
+        if (elegidos.length === 0) {
+            lineas.push("- Sin ítems seleccionados todavía");
+        } else {
+            elegidos.forEach((item) => {
+                lineas.push(`- ${item.nombre} (${item.categoria}): ${formatoARS(item.precioFinal)} (antes ${formatoARS(item.precioOriginal)})`);
+            });
+        }
+
+        if (mapaIncluidos.size > 0) {
+            lineas.push("", "Ya incluidos en la promo elegida:");
+            mapaIncluidos.forEach(({ item, promoNombre }) => {
+                lineas.push(`- ${item.nombre} (${item.categoria}) — incluido en ${promoNombre}`);
+            });
+        }
+
+        lineas.push(
+            "",
+            `Total armado (5% OFF incluido): ${formatoARS(total)}`,
+            "Medios de pago: Efectivo, Transferencia o Tarjeta (+10% recargo)"
+        );
+
+        const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    actualizarUI();
+});
