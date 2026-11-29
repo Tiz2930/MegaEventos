@@ -46,10 +46,16 @@
     margin: 0;
 }
 
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: var(--font-body);
     color: var(--color-text);
-    overflow-x: clip;
 }
 
 h1,
@@ -177,10 +183,12 @@ nav a:hover {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.15) 0%,
-            rgba(240, 249, 255, 0.72) 45%,
-            rgba(255, 255, 255, 0.94) 100%);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(240, 249, 255, 0.72) 45%,
+        rgba(255, 255, 255, 0.94) 100%
+    );
 }
 
 .texto-superpuesto-banner {
@@ -194,7 +202,7 @@ nav a:hover {
     padding: 2rem 1.25rem 5.5rem 1.25rem;
 }
 
-.texto-superpuesto-banner>span:first-child {
+.texto-superpuesto-banner > span:first-child {
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -340,7 +348,7 @@ nav a:hover {
    5. Sección Salón
    ========================================================================== */
 .salon-section {
-    padding: 60px 15px 60px 15px;
+    padding: 60px 15px;
     text-align: center;
     background-color: var(--color-sky);
 }
@@ -489,7 +497,6 @@ nav a:hover {
     text-align: center;
 }
 
-/* Móvil: 1 columna segura sin desborde */
 .galeria-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -627,8 +634,8 @@ nav a:hover {
     color: var(--color-navy);
 }
 
-.contacto-info>p,
-.contacto-mapa-box>p {
+.contacto-info > p,
+.contacto-mapa-box > p {
     margin: 0 0 0.9rem;
     font-size: 0.92rem;
     line-height: 1.5;
@@ -710,7 +717,6 @@ nav a:hover {
     outline: none;
 }
 
-/* Formulario de contacto */
 .contacto-form {
     display: flex;
     flex-direction: column;
@@ -790,7 +796,6 @@ nav a:hover {
     outline: none;
 }
 
-/* Mapa de Google Maps */
 .contacto-mapa-box {
     margin-top: 1.25rem;
 }
@@ -816,10 +821,12 @@ nav a:hover {
 }
 
 /* ==========================================================================
-   8. Armá tu Cumple
+   8. Armá tu Cumple (Formulario y Selector)
    ========================================================================== */
 .armar-page {
+    width: 100%;
     max-width: var(--container-armar);
+    min-width: 0;
     margin: 0 auto;
     padding: 32px 20px 64px;
 }
@@ -975,15 +982,16 @@ nav a:hover {
    9. Promos y Extras
    ========================================================================== */
 .tabla-promos {
+    width: 100%;
     max-width: 1200px;
+    min-width: 0;
     margin: 0 auto;
     padding: 48px 20px 64px;
 }
 
-/* Encabezado de la sección */
 .texto-tablas-promos {
-    text-align: center;
     margin-bottom: 36px;
+    text-align: center;
 }
 
 .texto-tablas-promos p {
@@ -998,21 +1006,22 @@ nav a:hover {
     color: #19365D;
 }
 
-/* Grilla de promos */
 .promos-container {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+    min-width: 0;
 }
 
-/* Tarjeta de promo */
 .card-promos {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    padding: 24px;
     background-color: #ffffff;
     border: 2px solid #e6eef8;
     border-radius: 20px;
-    padding: 24px;
     box-shadow: 0 8px 24px rgba(25, 54, 93, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -1023,7 +1032,6 @@ nav a:hover {
     box-shadow: 0 12px 28px rgba(25, 54, 93, 0.14);
 }
 
-/* Encabezado interno (título + precio) */
 .header-card {
     display: flex;
     align-items: baseline;
@@ -1048,12 +1056,11 @@ nav a:hover {
     white-space: nowrap;
 }
 
-/* Lista de beneficios */
 .card-promos ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 24px;
     flex-grow: 1;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
 }
 
 .card-promos li {
@@ -1063,6 +1070,7 @@ nav a:hover {
     font-size: 0.95rem;
     line-height: 1.4;
     color: #2c3e55;
+    list-style: none;
 }
 
 .card-promos li::before {
@@ -1079,16 +1087,15 @@ nav a:hover {
     color: #19365D;
 }
 
-/* Botón Elegir */
 .btn-elegir {
     display: inline-block;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
-    background-color: #39A9E8;
     color: #ffffff;
-    font-weight: 700;
-    font-size: 0.95rem;
-    padding: 12px 18px;
+    background-color: #39A9E8;
     border-radius: 12px;
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
@@ -1101,45 +1108,40 @@ nav a:hover {
     transform: scale(0.98);
 }
 
-/* =========================================
-   EXTRAS
-   ========================================= */
 .tabla-extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    min-width: 0;
     margin-top: 64px;
     text-align: center;
 }
 
-.tabla-extras>h2 {
+.tabla-extras > h2,
+.tabla-extras > p {
+    grid-column: 1 / -1;
+}
+
+.tabla-extras > h2 {
     margin: 0 0 6px;
     font-size: clamp(1.75rem, 3.5vw, 2.25rem);
     color: #19365D;
 }
 
-.tabla-extras>p {
+.tabla-extras > p {
     margin: 0 0 32px;
     color: #5a6b82;
-}
-
-.tabla-extras {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-/* Hace que el h2 y el p ocupen todo el ancho de la grilla de extras */
-.tabla-extras>h2,
-.tabla-extras>p {
-    grid-column: 1 / -1;
 }
 
 .card-extras {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    padding: 20px;
     background-color: #ffffff;
     border: 2px solid #e6eef8;
     border-radius: 18px;
-    padding: 20px;
     box-shadow: 0 6px 18px rgba(25, 54, 93, 0.07);
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -1150,22 +1152,21 @@ nav a:hover {
 }
 
 .card-extras .header-card {
-    text-align: left;
-    border-bottom: none;
     padding-bottom: 0;
     margin-bottom: 12px;
+    text-align: left;
+    border-bottom: none;
 }
 
 .card-extras img {
     width: 100%;
     height: 140px;
-    object-fit: cover;
-    border-radius: 12px;
     margin-bottom: 14px;
+    object-fit: cover;
     background-color: #f2f6fb;
+    border-radius: 12px;
 }
 
-/* Oculta el marco vacío si todavía no cargaste el src de la imagen */
 .card-extras img[src=""] {
     display: none;
 }
@@ -1173,10 +1174,6 @@ nav a:hover {
 .card-extras .btn-elegir {
     width: 100%;
     box-sizing: border-box;
-}
-
-.card-promos li {
-    list-style: none;
 }
 
 .card-extras a,
@@ -1199,13 +1196,13 @@ nav a:hover {
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.card-extras a,
+.card-extras a:active,
 .card-promos a:active {
     transform: scale(0.97);
 }
 
 /* ==========================================================================
-   SECCION TESTIMONIOS / OPINIONES (MOBILE-FIRST)
+   10. Testimonios / Opiniones (Mobile-First)
    ========================================================================== */
 .testimonios-section {
     max-width: var(--container-max);
@@ -1217,9 +1214,9 @@ nav a:hover {
 .titulo-testimonios {
     display: flex;
     flex-direction: column;
-    text-align: center;
     gap: 0.55rem;
     margin-bottom: 2rem;
+    text-align: center;
 }
 
 .titulo-testimonios h2 {
@@ -1229,8 +1226,8 @@ nav a:hover {
 
 .opiniones-subtitulo {
     margin: 0;
-    color: var(--color-muted);
     line-height: 1.5;
+    color: var(--color-muted);
 }
 
 .btn-google-reviews {
@@ -1242,8 +1239,8 @@ nav a:hover {
     font-size: 0.92rem;
     font-weight: 700;
     color: var(--color-navy);
-    background-color: var(--color-gold);
     text-decoration: none;
+    background-color: var(--color-gold);
     border-radius: var(--radius-pill);
     box-shadow: 0 6px 16px rgba(25, 54, 93, 0.14);
     transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -1257,7 +1254,6 @@ nav a:hover {
     outline: none;
 }
 
-/* Grilla de tarjetas */
 .opiniones-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1265,17 +1261,16 @@ nav a:hover {
 }
 
 .opinion-card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 1.4rem;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
+    padding: 1.4rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
-/* Cabecera: avatar + nombre + estrellas */
 .opinion-cabecera {
     display: flex;
     align-items: center;
@@ -1286,9 +1281,9 @@ nav a:hover {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    border-radius: 50%;
     object-fit: cover;
     object-position: center;
+    border-radius: 50%;
     border: 2px solid rgba(0, 0, 0, 0.08);
 }
 
@@ -1300,14 +1295,13 @@ nav a:hover {
 }
 
 .opinion-estrellas {
-    color: #f59e0b;
-    font-size: 1rem;
-    letter-spacing: 0.1em;
-    line-height: 1.2;
     margin-top: 0.2rem;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    color: #f59e0b;
 }
 
-/* Texto del comentario */
 .opinion-texto {
     margin: 0;
     font-size: 0.95rem;
@@ -1315,17 +1309,24 @@ nav a:hover {
 }
 
 /* ==========================================================================
-8. Armá tu Cumple
+   11. Armá tu Cumple (Presupuesto, Descuento y Resumen)
    ========================================================================== */
 .armar-cumple {
+    width: 100%;
     max-width: var(--container-armar);
+    min-width: 0;
     margin: 0 auto;
     padding: 2.5rem 1rem 5rem;
 }
 
+.armar-cumple__contenedor {
+    width: 100%;
+    min-width: 0;
+}
+
 .armar-cumple__encabezado {
+    margin-bottom: 1.25rem;
     text-align: center;
-    margin-bottom: 1.75rem;
 }
 
 .armar-cumple__encabezado h1,
@@ -1340,11 +1341,38 @@ nav a:hover {
     color: var(--color-muted);
 }
 
+/* Cartel de descuento: mobile-first en color gold */
+.banner-descuento {
+    width: 100%;
+    max-width: 700px;
+    min-width: 0;
+    margin: 0 auto 1.25rem;
+    padding: 10px 14px;
+    text-align: center;
+    color: var(--color-navy);
+    background-color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 6px 18px rgba(25, 54, 93, 0.12);
+    overflow-wrap: anywhere;
+}
+
+.banner-descuento p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+    color: var(--color-navy);
+}
+
 .presupuesto-box {
+    width: 100%;
+    min-width: 0;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: 1.25rem;
 }
 
 .presupuesto-box__label {
@@ -1355,7 +1383,9 @@ nav a:hover {
 }
 
 .presupuesto-box input[type="range"] {
+    display: block;
     width: 100%;
+    max-width: 100%;
     accent-color: var(--color-purple);
     cursor: pointer;
 }
@@ -1372,14 +1402,23 @@ nav a:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
     margin-top: 1.75rem;
+}
+
+.opciones-panel,
+.grupo-opciones,
+.lista-cards {
+    min-width: 0;
 }
 
 .grupo-opciones {
     margin-bottom: 1.75rem;
 }
 
-.grupo-opciones h2 {
+.grupo-opciones h2,
+.grupo-opciones h3 {
     margin-bottom: 0.85rem;
     font-size: 1.3rem;
     color: var(--color-navy);
@@ -1396,6 +1435,7 @@ nav a:hover {
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    min-width: 0;
     padding: 1rem;
     background-color: var(--color-white);
     border: 2px solid var(--color-border);
@@ -1403,11 +1443,15 @@ nav a:hover {
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.card-opcion__info {
+    min-width: 0;
+}
+
 .card-opcion__top {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
     flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .card-opcion__top h3 {
@@ -1445,14 +1489,15 @@ nav a:hover {
 }
 
 .btn-toggle {
+    flex-shrink: 0;
     padding: 0.5rem 0.95rem;
     font-size: 0.9rem;
     font-weight: 700;
+    white-space: nowrap;
     color: var(--color-navy);
     background-color: var(--color-white);
     border: 1.5px solid var(--color-navy);
     border-radius: var(--radius-pill);
-    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1464,13 +1509,15 @@ nav a:hover {
 }
 
 .resumen-panel {
+    min-width: 0;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 2px solid var(--color-navy);
     border-radius: var(--radius-xl);
-    padding: 1.25rem;
 }
 
-.resumen-panel h2 {
+.resumen-panel h2,
+.resumen-panel h3 {
     margin: 0 0 1rem;
     color: var(--color-navy);
 }
@@ -1479,6 +1526,7 @@ nav a:hover {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
+    min-width: 0;
     margin-bottom: 0.9rem;
 }
 
@@ -1489,6 +1537,8 @@ nav a:hover {
 }
 
 .campo-cliente input {
+    width: 100%;
+    max-width: 100%;
     padding: 0.55rem 0.75rem;
     font-family: inherit;
     font-size: 0.95rem;
@@ -1497,9 +1547,9 @@ nav a:hover {
 }
 
 .resumen-items {
-    list-style: none;
-    padding: 0;
     margin: 1rem 0;
+    padding: 0;
+    list-style: none;
     border-top: 1px solid var(--color-border-input);
     border-bottom: 1px solid var(--color-border-input);
 }
@@ -1561,7 +1611,7 @@ nav a:hover {
 }
 
 /* ==========================================================================
-   9. Footer y Botón Flotante de WhatsApp
+   12. Footer y Botón Flotante de WhatsApp
    ========================================================================== */
 footer {
     position: relative;
@@ -1727,7 +1777,6 @@ footer {
     height: 100%;
 }
 
-/* Botón flotante de WhatsApp */
 .wsp-float {
     position: fixed;
     right: 16px;
@@ -1757,8 +1806,10 @@ footer {
     }
 }
 
+/* ==========================================================================
+   13. Media Queries (>= 768px)
+   ========================================================================== */
 @media screen and (min-width: 768px) {
-
     /* Header */
     .nav-div {
         flex-direction: row;
@@ -1807,19 +1858,17 @@ footer {
         padding-left: 1rem;
     }
 
-    /* Promos */
+    /* Post-banner y Promos */
+    .post-banner {
+        padding: 20px 0 50px 0;
+    }
+
     .content-box-promos {
         display: flex;
         text-align: center;
     }
 
-    /*Post banner*/
-    .post-banner {
-        padding: 20px 0 50px 0;
-    }
-
     /* Sección Salón */
-
     .salon-section {
         display: grid;
         grid-template-columns: 1fr 1.25fr;
@@ -1918,7 +1967,7 @@ footer {
         height: 360px;
     }
 
-    /* Armá tu Cumple */
+    /* Armá tu Cumple (Formulario y Selector) */
     .armar-layout,
     .campos-dos-col {
         grid-template-columns: 1fr;
@@ -1928,7 +1977,7 @@ footer {
         position: static;
     }
 
-    /*Promos y extras */
+    /* Promos y Extras */
     .tabla-promos {
         padding: 36px 16px 48px;
     }
@@ -1954,7 +2003,7 @@ footer {
         margin-bottom: 12px;
     }
 
-    .card-promos>h3,
+    .card-promos > h3,
     .header-card h3 {
         font-size: 1.1rem;
     }
@@ -1964,8 +2013,8 @@ footer {
     }
 
     .card-promos li {
-        font-size: 0.9rem;
         margin-bottom: 8px;
+        font-size: 0.9rem;
     }
 
     .btn-elegir {
@@ -1974,14 +2023,13 @@ footer {
         border-radius: 10px;
     }
 
-    /* Extras */
     .tabla-extras {
-        margin-top: 44px;
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
+        margin-top: 44px;
     }
 
-    .tabla-extras>p {
+    .tabla-extras > p {
         margin-bottom: 20px;
         font-size: 0.95rem;
     }
@@ -1996,7 +2044,7 @@ footer {
         margin-bottom: 12px;
     }
 
-    /*Opiniones*/
+    /* Testimonios / Opiniones */
     .testimonios-section {
         padding: 4rem 1.5rem 8rem 1.5rem;
     }
@@ -2004,8 +2052,8 @@ footer {
     .titulo-testimonios {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 0.75rem 1.5rem;
         justify-content: space-between;
+        gap: 0.75rem 1.5rem;
     }
 
     .titulo-testimonios h2 {
@@ -2015,7 +2063,6 @@ footer {
     .opiniones-subtitulo {
         text-align: left;
     }
-
 
     .titulo-testimonios .opiniones-subtitulo {
         order: 3;
@@ -2032,7 +2079,17 @@ footer {
         gap: 1.5rem;
     }
 
-    /*Arma tu cumple*/
+    /* Armá tu Cumple: Descuento, Presupuesto y Resumen */
+    .banner-descuento {
+        margin-bottom: 1.5rem;
+        padding: 12px 20px;
+    }
+
+    .banner-descuento p {
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+    }
+
     .armar-cumple__grid {
         grid-template-columns: 1.5fr 1fr;
         align-items: start;
@@ -2067,6 +2124,9 @@ footer {
     }
 }
 
+/* ==========================================================================
+   14. Media Queries (>= 1024px)
+   ========================================================================== */
 @media (min-width: 1024px) {
     .galeria-grid {
         grid-template-columns: repeat(3, 1fr);
