@@ -12,40 +12,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 nombre: "Promo 1",
                 precio: 150000,
                 detalle: "2 hs y media de salón, atención de mesas, atención de niños, tarjeta digital y maquillaje artístico",
-                incluyeIds: [],
-                aclaracionExtra: ""
+                incluyeIds: []
             },
             {
                 id: "promo-2",
                 nombre: "Promo 2",
                 precio: 190000,
                 detalle: "Todo lo de Promo 1 + globos, piñata y sorpresitas",
-                incluyeIds: [],
-                aclaracionExtra: "Incluye todo lo de Promo 1 + globos, piñata y sorpresitas."
+                incluyeIds: []
             },
             {
                 id: "promo-3",
                 nombre: "Promo 3",
                 precio: 210000,
                 detalle: "Todo lo de Promo 1 y 2 + panchos para los niños, snacks y gaseosas",
-                incluyeIds: [],
-                aclaracionExtra: "Incluye todo lo de Promo 1 y 2 + panchos, snacks y gaseosas."
+                incluyeIds: []
             },
             {
                 id: "promo-4",
                 nombre: "Promo 4",
                 precio: 270000,
                 detalle: "Todo lo de Promo 1, 2 y 3 + cascada de chocolate y decoración temática a elección",
-                incluyeIds: ["promo-1", "promo-2", "promo-3", "deco-tematica", "extra-cascada"],
-                aclaracionExtra: "Ya incluye Promo 1, Promo 2, Promo 3, Cascada de chocolate y Decoración temática sin cargo adicional."
+                incluyeIds: ["promo-1", "promo-2", "promo-3", "deco-tematica", "extra-cascada"]
             },
             {
                 id: "promo-slime",
                 nombre: "Promo Taller de Slime",
                 precio: 230000,
                 detalle: "2 hs y media de salón, atención de niños y adultos, decoración temática a elección y taller de slime",
-                incluyeIds: ["deco-tematica", "extra-slime"],
-                aclaracionExtra: "Ya incluye Decoración temática y Taller de slime sin cargo adicional."
+                incluyeIds: ["deco-tematica", "extra-slime"]
             }
         ],
         decoracion: [
@@ -212,12 +207,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 .filter(Boolean)
                 .join(" ");
 
-            const textoAclaracion = yaVieneIncluido
-                ? `<p class="card-opcion__aclaracion">✓ Ya viene incluido en <strong>${infoIncluido.promoNombre}</strong>.</p>`
-                : item.aclaracionExtra
-                    ? `<p class="card-opcion__aclaracion">ℹ ${item.aclaracionExtra}</p>`
-                    : "";
-
             const htmlPrecio = yaVieneIncluido
                 ? "<strong>Incluido ($0)</strong>"
                 : `
@@ -235,8 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${recomendado ? '<span class="badge-recom">Recomendado</span>' : ""}
             ${yaVieneIncluido ? '<span class="badge-incluido">Incluido</span>' : ""}
           </div>
-          <p>${item.detalle}</p>
-          ${textoAclaracion}
+          <p class="card-opcion__detalle">${item.detalle}</p>
           ${htmlPrecio}
         </div>
         <button type="button" class="btn-toggle" ${yaVieneIncluido ? "disabled" : ""}>
