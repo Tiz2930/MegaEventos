@@ -59,11 +59,16 @@ const opiniones = [
         estrellas: 5,
         comentario: "Muy bien atendidos, hermoso los peloteros para los niños."
     },
-        {
+    {
         autor: "Tiziano Schwindt",
         img: "img/opiniones-icon/TizianoSchwindt.webp",
         estrellas: 5,
         comentario: "Excelente lugar, su pagina web es hermosa."
+    }, {
+        autor: "Yazmin Schwindt",
+        img: "img/opiniones-icon/default.webp",
+        estrellas: 5,
+        comentario: "La atención de las chicas un 10, muy atentas☺️."
     }
 ];
 
