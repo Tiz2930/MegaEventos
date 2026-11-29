@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const TELEFONO_WHATSAPP = "5492284612081";
     const DESCUENTO_WEB = 0.05;
-    const PRESUPUESTO_MINIMO = 170000;
+    const PRESUPUESTO_MINIMO = 150000;
     const PRESUPUESTO_MAXIMO = 450000;
     const PRESUPUESTO_INICIAL = 261000;
 
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "promo-1",
                 nombre: "Promo 1",
-                precio: 170000,
+                precio: 150000,
                 detalle: "2 hs y media de salón, atención de mesas, atención de niños, tarjeta digital y maquillaje artístico",
                 incluyeIds: [],
                 aclaracionExtra: ""
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "promo-2",
                 nombre: "Promo 2",
-                precio: 210000,
+                precio: 190000,
                 detalle: "Todo lo de Promo 1 + globos, piñata y sorpresitas",
                 incluyeIds: [],
                 aclaracionExtra: "Incluye todo lo de Promo 1 + globos, piñata y sorpresitas."
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "promo-3",
                 nombre: "Promo 3",
-                precio: 230000,
+                precio: 210000,
                 detalle: "Todo lo de Promo 1 y 2 + panchos para los niños, snacks y gaseosas",
                 incluyeIds: [],
                 aclaracionExtra: "Incluye todo lo de Promo 1 y 2 + panchos, snacks y gaseosas."
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "promo-4",
                 nombre: "Promo 4",
-                precio: 290000,
+                precio: 270000,
                 detalle: "Todo lo de Promo 1, 2 y 3 + cascada de chocolate y decoración temática a elección",
                 incluyeIds: ["deco-tematica", "extra-cascada"],
                 aclaracionExtra: "Ya incluye Cascada de chocolate y Decoración temática sin cargo adicional."
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "promo-slime",
                 nombre: "Promo Taller de Slime",
-                precio: 250000,
+                precio: 230000,
                 detalle: "2 hs y media de salón, atención de niños y adultos, decoración temática a elección y taller de slime",
                 incluyeIds: ["deco-tematica", "extra-slime"],
                 aclaracionExtra: "Ya incluye Decoración temática y Taller de slime sin cargo adicional."
@@ -60,25 +60,25 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 id: "extra-slime",
                 nombre: "Taller de slime",
-                precio: 50000,
+                precio: 40000,
                 detalle: "Actividad extra para sumar a tu promo"
             },
             {
                 id: "extra-cascada",
                 nombre: "Cascada de chocolate",
-                precio: 80000,
+                precio: 70000,
                 detalle: "Cascada de chocolate extra para tu fiesta"
             },
             {
                 id: "extra-donuts",
                 nombre: "Party donuts",
-                precio: 50000,
+                precio: 70000,
                 detalle: "Donuts extra para sumar a la mesa"
             },
             {
                 id: "extra-merienda-saludable",
                 nombre: "Merienda saludable",
-                precio: 60000,
+                precio: 50000,
                 detalle: "Cereales, frutas y aguas saborizadas"
             }
         ]
