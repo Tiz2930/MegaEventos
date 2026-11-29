@@ -1,0 +1,89 @@
+const opiniones = [
+    {
+        autor: "Daniela Perfetto",
+        img: "img/opiniones-icon/DanielaPerfetto.webp",
+        estrellas: 5,
+        comentario: "Super recomendable! Todo impecable, y las chicas que trabajan ahí son unas genios! Les hacen muchos juegos a los chicos, la atención de las mesas y el respeto en todo momento.. lo vuelvo a alquilar sin dudarlo"
+    },
+    {
+        autor: "Nicolás Canelli",
+        img: "img/opiniones-icon/default.webp",
+        estrellas: 5,
+        comentario: "Muy buen lugar para festejar un cumpleaños de niños..."
+    },
+    {
+        autor: "Silvana Pilotta",
+        img: "img/opiniones-icon/SilvanaPilotta.webp",
+        estrellas: 5,
+        comentario: "Excelente!! El lugar está hermoso, mucha variedad de juegos, impecable. La atención de las chicas es algo que nunca ví ! Desde ayudarnos con la decoración, recibirnos super amables, cuidado de los niños, juegos, un lujo. Recomiendo!!!"
+    },
+    {
+        autor: "Ornela Valderrey",
+        img: "img/opiniones-icon/OrnelaValderrey.webp",
+        estrellas: 5,
+        comentario: "Excelente atención. Cuidan a los nenes y atienden las mesas sin descuidar nada. Hacen pausas para que los peques dejen de jugar y coman. Las chicas que atienden son un amor ❤️"
+    },
+    {
+        autor: "Vito Rodriguez Gachen",
+        img: "img/opiniones-icon/VitoRodriguezGachen.webp",
+        estrellas: 5,
+        comentario: "Hicimos el cumpleaños nro 3 de mi nene! No solo es excelente y seguro el lugar sino que la atención es mil de 10. Ni un drama para nada. Los nenes re cuidados."
+    },
+    {
+        autor: "Yamiyaya Forneris Abarrios",
+        img: "img/opiniones-icon/YamiyayaFornerisAbarrios.webp",
+        estrellas: 5,
+        comentario: "Muy lindo lugar para festejar un cumpleaños."
+    },
+    {
+        autor: "Yesica Ciancio",
+        img: "img/opiniones-icon/default.webp",
+        estrellas: 5,
+        comentario: "Excelente lugar para los nenes lo pasamos genial."
+    }
+];
+
+const CANTIDAD = 3;
+
+function obtener(lista, cantidad = CANTIDAD) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia.slice(0, cantidad);
+}
+
+function crearTarjetaOpinion(item) {
+    const estrellas = "★".repeat(item.estrellas);
+    return `
+    <article class="opinion-card">
+      <header class="opinion-cabecera">
+        <img
+          src="${item.img}"
+          alt="Foto de ${item.autor}"
+          class="opinion-avatar"
+          width="48"
+          height="48"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='/img/opiniones-icon/default.webp';"
+        >
+        <div>
+          <h3 class="opinion-autor">${item.autor}</h3>
+          <div class="opinion-estrellas" aria-label="${item.estrellas} de 5 estrellas">${estrellas}</div>
+        </div>
+      </header>
+      <p class="opinion-texto">“${item.comentario}”</p>
+    </article>
+  `;
+}
+
+function renderizarOpiniones() {
+    const contenedor = document.getElementById("opiniones-grid");
+    if (!contenedor) return;
+
+    const elegidas = obtener(opiniones, CANTIDAD);
+    contenedor.innerHTML = elegidas.map(crearTarjetaOpinion).join("");
+}
+
+document.addEventListener("DOMContentLoaded", renderizarOpiniones);

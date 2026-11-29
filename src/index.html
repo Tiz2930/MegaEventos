@@ -78,13 +78,14 @@
                 <p>tu fiesta inolvidable</p>
             </div>
             <div class="content-box-promos">
-                <div class="promo-card">
-                    <img src="/img/montaña.webp" alt="">
+                <div class="promo-card"><a href="/promos.html"><img src="/img/montaña.webp" alt=""></a>
                     <h3>4 Promos</h3>
                     <p>Pensadas para que solo te dediques a disfrutar.</p>
                 </div>
                 <div class="promo-card">
-                    <img src="/img/torta.webp" alt="">
+                    <a href="/galeria.html">
+                        <img src="/img/torta.webp" alt="">
+                    </a>
                     <h3>Decoraciones temáticas</h3>
                     <p>Las decoraciones más divertidas para que cada festejo sea único y especial.</p>
                 </div>
@@ -138,11 +139,14 @@
         <section class="testimonios-section" aria-labelledby="titulo-testimonios">
             <div class="titulo-testimonios">
                 <h2 id="titulo-testimonios">Lo que dicen las familias</h2>
-                <p>Reseñas reales de quienes festejaron en Mega Eventos Olavarría.</p>
+                <p class="opiniones-subtitulo">Experiencias reales de quienes festejaron en Mega Eventos Olavarría</p>
+                <a class="btn-google-reviews" href="https://share.google/BygJ6XQCheIV05Daz" target="_blank"
+                    rel="noopener noreferrer">
+                    Ver todas las reseñas en Google
+                </a>
             </div>
 
-            <div class="elfsight-wrapper">
-            </div>
+            <div class="opiniones-grid" id="opiniones-grid"></div>
         </section>
     </main>
 
@@ -248,6 +252,7 @@
     </div>
 
     <script src="/js/script.js"></script>
+    <script src="/js/opiniones.js"></script>
     <script src="https://elfsightcdn.com/platform.js" async></script>
 </body>
 
