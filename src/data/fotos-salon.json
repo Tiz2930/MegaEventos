@@ -358,5 +358,40 @@
         "categoria": "extras",
         "width": 1200,
         "height": 800
+    },
+    {
+        "id": 41,
+        "src": "img/decoracion/deco10.webp",
+        "alt": "Decoración temática de Lyna ",
+        "caption": "Lyna",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 42,
+        "src": "img/decoracion/deco11.webp",
+        "alt": "Decoración temática de Cars ",
+        "caption": "Cars",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },
+    {
+        "id": 43,
+        "src": "img/decoracion/deco12.webp",
+        "alt": "Decoración temática de Racing ",
+        "caption": "Racing",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
+    },{
+        "id": 44,
+        "src": "img/decoracion/deco13.webp",
+        "alt": "Decoración temática de Monster High",
+        "caption": "Monster High",
+        "categoria": "decoracion",
+        "width": 1200,
+        "height": 800
     }
 ]
