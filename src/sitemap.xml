@@ -5,19 +5,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://megaeventos.com.ar/promos</loc>
+    <loc>https://megaeventos.com.ar/promos.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://megaeventos.com.ar/armaTuCumple</loc>
+    <loc>https://megaeventos.com.ar/armaTuCumple.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://megaeventos.com.ar/galeria</loc>
+    <loc>https://megaeventos.com.ar/galeria.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://megaeventos.com.ar/contacto</loc>
+    <loc>https://megaeventos.com.ar/contacto.html</loc>
     <priority>0.6</priority>
   </url>
 </urlset>
