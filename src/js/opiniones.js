@@ -69,9 +69,29 @@ const opiniones = [
         img: "img/opiniones-icon/default.webp",
         estrellas: 5,
         comentario: "La atención de las chicas un 10, muy atentas☺️."
+    },
+    {
+        autor: "Melina Pistasoli",
+        img: "img/opiniones-icon/MelinaPistasoli.webp",
+        estrellas: 5,
+        comentario: "Excelente atención. Un lugar hermoso la verdad que súper recomendable las chicas unas genias..."
+    }, {
+        autor: "Camila Cordido",
+        img: "img/opiniones-icon/CamilaCordido.webp",
+        estrellas: 5,
+        comentario: "Hermosa la atención y el lugar!!"
+    }, {
+        autor: "Maria Garcia",
+        img: "img/opiniones-icon/MariaGarcia.webp",
+        estrellas: 5,
+        comentario: "Me encantó la atención, muy hermoso el lugar.. muy recomendable ☺️"
+    }, {
+        autor: "Eze A",
+        img: "img/opiniones-icon/EzeA.webp",
+        estrellas: 5,
+        comentario: "Super recomendable. Precio y Calidad siempre al alcance de la gente."
     }
 ];
-
 const CANTIDAD = 3;
 
 function obtener(lista, cantidad = CANTIDAD) {
